@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  
+  <!-- iOS PWA Ayarları -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Diyetim" />
+  <meta name="theme-color" content="#10b981" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <title>Diyetim</title>
+
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      overscroll-behavior-y: contain;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .date-nav button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 16px;
+      padding-bottom: calc(90px + env(safe-area-inset-bottom));
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-big {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .cal-big strong { font-size: 28px; color: var(--primary-dark); }
+    .cal-big span { font-size: 14px; color: var(--muted); }
+
+    .progress-bg {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.over { background: var(--danger); }
+    .progress-fill.water { background: var(--blue); }
+
+    .macros {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .macro-box small { display: block; color: var(--muted); font-size: 12px; }
+    .macro-box strong { font-size: 14px; }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-row .card { margin-bottom: 0; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: white; width: 100%; }
+    .btn-blue { background: var(--blue); color: white; flex: 1; }
+    .btn-light { background: #f3f4f6; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .meal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .meal-item:last-child { border-bottom: none; }
+    .meal-info strong { display: block; font-size: 15px; }
+    .meal-info small { color: var(--muted); font-size: 12px; }
+    .meal-right { display: flex; align-items: center; gap: 10px; }
+    .meal-cal { font-weight: 700; font-size: 14px; }
+    .del-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn span.ico { font-size: 20px; }
+    .nav-btn.active { color: var(--primary-dark); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .empty-text {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Diyetim</h1>
+    <div class="date-nav">
+      <button onclick="changeDay(-1)">‹</button>
+      <span id="selectedDateText">Bugün</span>
+      <button onclick="changeDay(1)">›</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-today" class="tab-page active">
+      <div class="card">
+        <div class="card-title">
+          <span>Günlük Kalori</span>
+          <span id="remainingCalText" style="color: var(--muted); font-weight:600; font-size:13px;"></span>
+        </div>
+        <div class="cal-big">
+          <strong id="caloriesVal">0</strong>
+          <span id="caloriesGoalText">/ 2000 kcal</span>
+        </div>
+        <div class="progress-bg">
+          <div id="calProgressBar" class="progress-fill"></div>
+        </div>
+        <div class="macros">
+          <div class="macro-box"><small>Protein</small><strong id="proteinText">0 / 120g</strong></div>
+          <div class="macro-box"><small>Karb</small><strong id="carbsText">0 / 200g</strong></div>
+          <div class="macro-box"><small>Yağ</small><strong id="fatText">0 / 65g</strong></div>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <div class="card">
+          <div class="card-title">💧 Su</div>
+          <div style="font-size:18px; font-weight:700;" id="waterText">0 ml</div>
+          <div style="font-size:12px; color:var(--muted);" id="waterGoalText">Hedef: 2500 ml</div>
+          <div class="progress-bg" style="margin:8px 0;">
+            <div id="waterProgressBar" class="progress-fill water"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-light" onclick="addWater(-250)">-</button>
+            <button class="btn btn-blue" onclick="addWater(250)">+250 ml</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚖️ Kilo</div>
+          <input type="number" step="0.1" id="weightInput" placeholder="Örn: 74.5" />
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="saveWeight()">Kaydet</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Öğünler</span>
+          <button class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:13px;" onclick="openMealModal()">+ Öğün Ekle</button>
+        </div>
+        <div id="mealList"></div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-page">
+      <div class="card">
+        <div class="card-title">Son Kayıtlar</div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab-page">
+      <div class="card">
+        <div class="card-title">Günlük Hedefler</div>
+        <label>Kalori Hedefi (kcal)</label>
+        <input type="number" id="setCal" />
+        <label>Su Hedefi (ml)</label>
+        <input type="number" id="setWater" />
+        <div class="grid-3">
+          <div><label>Protein (g)</label><input type="number" id="setP" /></div>
+          <div><label>Karb (g)</label><input type="number" id="setC" /></div>
+          <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Veri Yedekleme</div>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">
+          Verileriniz telefonunuzda saklanır. İkonu silmeden önce yedek alabilirsiniz.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-light" style="flex:1;" onclick="exportData()">Yedek İndir</button>
+          <label class="btn btn-light" style="flex:1; text-align:center; margin:0; cursor:pointer;">
+            Yedek Yükle
+            <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="showTab('today', this)">
+      <span class="ico">🍽️</span><span>Bugün</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('history', this)">
+      <span class="ico">📅</span><span>Geçmiş</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('settings', this)">
+      <span class="ico">⚙️</span><span>Ayarlar</span>
+    </button>
+  </nav>
+
+  <div id="mealModal" class="modal-backdrop" onclick="if(event.target===this) closeMealModal()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span>Öğün Ekle</span>
+        <button class="btn btn-light" style="padding:4px 10px;" onclick="closeMealModal()">Kapat</button>
+      </div>
+
+      <label>Öğün Türü</label>
+      <select id="mealType">
+        <option value="Kahvaltı">Kahvaltı</option>
+        <option value="Öğle">Öğle Yemeği</option>
+        <option value="Akşam">Akşam Yemeği</option>
+        <option value="Ara Öğün">Ara Öğün</option>
+      </select>
+
+      <label>Yemek Adı</label>
+      <input type="text" id="mealName" placeholder="Örn: 2 Haşlanmış Yumurta" />
+
+      <label>Kalori (kcal)</label>
+      <input type="number" id="mealCal" placeholder="Örn: 155" />
+
+      <div class="grid-3">
+        <div><label>Protein (g)</label><input type="number" id="mealP" placeholder="0" /></div>
+        <div><label>Karb (g)</label><input type="number" id="mealC" placeholder="0" /></div>
+        <div><label>Yağ (g)</label><input type="number" id="mealF" placeholder="0" /></div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="addMeal()">Ekle</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'diyetim_v1';
+
+    let state = loadState();
+    let currentDate = getTodayStr();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        goals: { calories: 2000, protein: 120, carbs: 200, fat: 65, water: 2500 },
+        days: {}
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getTodayStr(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = { meals: [], water: 0, weight: null };
+      }
+      return state.days[dateStr];
+    }
+
+    function changeDay(offset) {
+      const parts = currentDate.split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      dt.setDate(dt.getDate() + offset);
+      currentDate = getTodayStr(dt);
+      render();
+    }
+
+    function formatDateLabel(dateStr) {
+      if (dateStr === getTodayStr()) return 'Bugün';
+      const parts = dateStr.split('-');
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function render() {
+      const day = getDayData(currentDate);
+      const g = state.goals;
+
+      document.getElementById('selectedDateText').textContent = formatDateLabel(currentDate);
+
+      let totalCal = 0, totalP = 0, totalC = 0, totalF = 0;
+      day.meals.forEach(m => {
+        totalCal += Number(m.cal || 0);
+        totalP += Number(m.p || 0);
+        totalC += Number(m.c || 0);
+        totalF += Number(m.f || 0);
+      });
+
+      document.getElementById('caloriesVal').textContent = totalCal;
+      document.getElementById('caloriesGoalText').textContent = `/ ${g.calories} kcal`;
+
+      const rem = g.calories - totalCal;
+      document.getElementById('remainingCalText').textContent =
+        rem >= 0 ? `${rem} kcal kaldı` : `${Math.abs(rem)} kcal aşıldı`;
+
+      const calPct = Math.min(100, Math.round((totalCal / (g.calories || 1)) * 100));
+      const calBar = document.getElementById('calProgressBar');
+      calBar.style.width = calPct + '%';
+      calBar.classList.toggle('over', totalCal > g.calories);
+
+      document.getElementById('proteinText').textContent = `${totalP} / ${g.protein}g`;
+      document.getElementById('carbsText').textContent = `${totalC} / ${g.carbs}g`;
+      document.getElementById('fatText').textContent = `${totalF} / ${g.fat}g`;
+
+      document.getElementById('waterText').textContent = `${day.water} ml`;
+      document.getElementById('waterGoalText').textContent = `Hedef: ${g.water} ml`;
+      const waterPct = Math.min(100, Math.round((day.water / (g.water || 1)) * 100));
+      document.getElementById('waterProgressBar').style.width = waterPct + '%';
+
+      document.getElementById('weightInput').value = day.weight ?? '';
+
+      const mealList = document.getElementById('mealList');
+      if (day.meals.length === 0) {
+        mealList.innerHTML = `<div class="empty-text">Bugün henüz öğün eklenmedi.</div>`;
+      } else {
+        mealList.innerHTML = day.meals.map(m => `
+          <div class="meal-item">
+            <div class="meal-info">
+              <strong>${escapeHtml(m.name)}</strong>
+              <small>${escapeHtml(m.type)} • P:${m.p}g K:${m.c}g Y:${m.f}g</small>
+            </div>
+            <div class="meal-right">
+              <span class="meal-cal">${m.cal} kcal</span>
+              <button class="del-btn" onclick="deleteMeal(${m.id})">Sil</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('setCal').value = g.calories;
+      document.getElementById('setWater').value = g.water;
+      document.getElementById('setP').value = g.protein;
+      document.getElementById('setC').value = g.carbs;
+      document.getElementById('setF').value = g.fat;
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      const keys = Object.keys(state.days).sort().reverse();
+      const nonEmpty = keys.filter(k => {
+        const d = state.days[k];
+        return d.meals.length > 0 || d.water > 0 || d.weight !== null;
+      });
+
+      if (nonEmpty.length === 0) {
+        container.innerHTML = `<div class="empty-text">Henüz geçmiş kaydı yok.</div>`;
+        return;
+      }
+
+      container.innerHTML = nonEmpty.map(k => {
+        const d = state.days[k];
+        const cal = d.meals.reduce((s, m) => s + Number(m.cal || 0), 0);
+        const w = d.weight ? ` • ⚖️ ${d.weight} kg` : '';
+        return `
+          <div class="meal-item" style="cursor:pointer;" onclick="jumpToDate('${k}')">
+            <div class="meal-info">
+              <strong>${formatDateLabel(k)}</strong>
+              <small>💧 ${d.water} ml${w}</small>
+            </div>
+            <div class="meal-cal">${cal} kcal</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToDate(dateStr) {
+      currentDate = dateStr;
+      showTab('today', document.querySelector('.nav-btn'));
+      render();
+    }
+
+    function addWater(amount) {
+      const day = getDayData(currentDate);
+      day.water = Math.max(0, day.water + amount);
+      saveState();
+      render();
+    }
+
+    function saveWeight() {
+      const val = parseFloat(document.getElementById('weightInput').value);
+      const day = getDayData(currentDate);
+      day.weight = isNaN(val) ? null : val;
+      saveState();
+      render();
+      alert('Kilo kaydedildi.');
+    }
+
+    function openMealModal() {
+      document.getElementById('mealModal').classList.add('open');
+    }
+
+    function closeMealModal() {
+      document.getElementById('mealModal').classList.remove('open');
+    }
+
+    function addMeal() {
+      const type = document.getElementById('mealType').value;
+      const name = document.getElementById('mealName').value.trim();
+      const cal = Number(document.getElementById('mealCal').value || 0);
+      const p = Number(document.getElementById('mealP').value || 0);
+      const c = Number(document.getElementById('mealC').value || 0);
+      const f = Number(document.getElementById('mealF').value || 0);
+
+      if (!name) {
+        alert('Lütfen yemek adını yazın.');
+        return;
+      }
+
+      const day = getDayData(currentDate);
+      day.meals.push({ id: Date.now(), type, name, cal, p, c, f });
+      saveState();
+
+      document.getElementById('mealName').value = '';
+      document.getElementById('mealCal').value = '';
+      document.getElementById('mealP').value = '';
+      document.getElementById('mealC').value = '';
+      document.getElementById('mealF').value = '';
+
+      closeMealModal();
+      render();
+    }
+
+    function deleteMeal(id) {
+      const day = getDayData(currentDate);
+      day.meals = day.meals.filter(m => m.id !== id);
+      saveState();
+      render();
+    }
+
+    function saveSettings() {
+      state.goals = {
+        calories: Number(document.getElementById('setCal').value) || 2000,
+        water: Number(document.getElementById('setWater').value) || 2500,
+        protein: Number(document.getElementById('setP').value) || 120,
+        carbs: Number(document.getElementById('setC').value) || 200,
+        fat: Number(document.getElementById('setF').value) || 65,
+      };
+      saveState();
+      render();
+      alert('Hedefler güncellendi.');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `diyetim-yedek-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.goals && parsed.days) {
+            state = parsed;
+            saveState();
+            render();
+            alert('Yedek başarıyla yüklendi.');
+          }
+        } catch {
+          alert('Geçersiz yedek dosyası.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-page').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    render();
+  </script>
+</body>
+</html>
