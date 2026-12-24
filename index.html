@@ -12,603 +12,9 @@
 
   <link rel="manifest" href="manifest.json" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
 
   <title>Diyetim</title>
-
-  <style>
-    :root {
-      --primary: #10b981;
-      --primary-dark: #047857;
-      --text: #0f172a;
-      --muted: #334155;
-      --danger: #ef4444;
-      --blue: #0ea5e9;
-      --border: rgba(255, 255, 255, 0.58);
-
-      /* Varsayılan: En Şeffaf Liquid Glass (%20) */
-      --card-top: rgba(255, 255, 255, 0.34);
-      --card-bot: rgba(255, 255, 255, 0.14);
-      --dock-top: rgba(255, 255, 255, 0.28);
-      --dock-bot: rgba(255, 255, 255, 0.12);
-      --header-c1: rgba(16, 185, 129, 0.28);
-      --header-c2: rgba(14, 165, 233, 0.22);
-      --modal-top: rgba(255, 255, 255, 0.58);
-      --modal-bot: rgba(255, 255, 255, 0.42);
-      --input-bg: rgba(255, 255, 255, 0.36);
-      --blur-amt: 14px;
-
-      --glass-shadow:
-        0 8px 28px rgba(15, 23, 42, 0.10),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background: transparent;
-      color: var(--text);
-      overscroll-behavior-y: contain;
-    }
-
-    #bgLayer {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-color: #0d9488;
-      background-image:
-        url('./bg.jpg'),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='45%25' stop-color='%2314b8a6'/%3E%3Cstop offset='80%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='0.75' cy='0.2' r='0.5'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.82'/%3E%3Cstop offset='40%25' stop-color='%23a7f3d0' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a7f3d0' stop-opacity='0.5'/%3E%3Cstop offset='100%25' stop-color='%230d9488' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3ClinearGradient id='w2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%230284c7' stop-opacity='0.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g1)'/%3E%3Crect width='900' height='1600' fill='url(%23sun)'/%3E%3Ccircle cx='180' cy='340' r='130' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='760' cy='620' r='160' fill='%23a7f3d0' fill-opacity='0.22'/%3E%3Ccircle cx='240' cy='860' r='95' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='650' cy='260' r='70' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpath d='M-40 280 C90 240 200 310 250 430 C130 450 20 390 -40 280 Z' fill='%2334d399' fill-opacity='0.4'/%3E%3Cpath d='M-20 420 C110 410 190 480 210 590 C100 580 10 520 -20 420 Z' fill='%23a7f3d0' fill-opacity='0.35'/%3E%3Cpath d='M940 520 C790 500 690 570 660 690 C780 700 880 640 940 520 Z' fill='%236ee7b7' fill-opacity='0.38'/%3E%3Cpath d='M0 1060 Q230 960 480 1060 T900 1020 L900 1600 L0 1600 Z' fill='url(%23w2)'/%3E%3Cpath d='M0 1200 Q260 1120 520 1220 T900 1170 L900 1600 L0 1600 Z' fill='url(%23w1)'/%3E%3Cpath d='M0 1370 Q280 1300 560 1390 T900 1340 L900 1600 L0 1600 Z' fill='%230f766e' fill-opacity='0.35'/%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    #bgOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: rgba(255, 255, 255, 0.04);
-      transition: background 0.25s ease;
-    }
-
-    body.has-bg #bgOverlay {
-      background: rgba(15, 23, 42, 0.14);
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--header-c1), var(--header-c2));
-      backdrop-filter: blur(var(--blur-amt)) saturate(185%);
-      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(185%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow:
-        0 6px 24px rgba(15, 23, 42, 0.12),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.35);
-      color: white;
-      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-    }
-
-    .date-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .date-nav button {
-      background: rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
-      color: white;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .date-nav button:active { transform: scale(0.9); }
-
-    main {
-      padding: 16px;
-      padding-bottom: calc(108px + env(safe-area-inset-bottom));
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-
-    .card {
-      background: linear-gradient(145deg, var(--card-top), var(--card-bot));
-      backdrop-filter: blur(var(--blur-amt)) saturate(180%);
-      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(180%);
-      border: 1px solid var(--border);
-      box-shadow: var(--glass-shadow);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 14px;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Ayarlar Alt Menü Kartı */
-    .menu-link-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .menu-link-card:active { transform: scale(0.98); }
-    .menu-link-left { display: flex; align-items: center; gap: 12px; }
-    .menu-link-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(14, 165, 233, 0.25));
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .menu-link-left strong { display: block; font-size: 15px; }
-    .menu-link-left small { display: block; font-size: 12px; color: var(--muted); }
-    .menu-chevron { font-size: 22px; font-weight: 700; color: var(--muted); }
-
-    .sub-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .sub-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 14px;
-    }
-
-    .cal-big {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .cal-big strong { font-size: 32px; color: var(--primary-dark); }
-    .cal-big span { font-size: 14px; color: var(--muted); font-weight: 600; }
-
-    .progress-bg {
-      height: 11px;
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #10b981, #34d399);
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .progress-fill.over { background: linear-gradient(90deg, #ef4444, #f87171); }
-    .progress-fill.water { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-
-    .macros {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.55);
-    }
-
-    .macro-box small { display: block; color: var(--muted); font-size: 12px; }
-    .macro-box strong { font-size: 14px; }
-
-    .quick-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .quick-row .card { margin-bottom: 0; }
-
-    .btn-row { display: flex; gap: 6px; margin-top: 10px; }
-
-    .btn {
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.08),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.94); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.92));
-      color: white;
-      width: 100%;
-    }
-    .btn-ai {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.88));
-      color: white;
-    }
-    .btn-blue {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(2, 132, 199, 0.9));
-      color: white;
-      flex: 1;
-    }
-    .btn-light {
-      background: rgba(255, 255, 255, 0.58);
-      color: var(--text);
-    }
-    .btn-danger {
-      background: rgba(254, 226, 226, 0.88);
-      color: var(--danger);
-    }
-
-    .meal-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    }
-    .meal-item:last-child { border-bottom: none; }
-    .meal-info strong { display: block; font-size: 15px; }
-    .meal-info small { color: var(--muted); font-size: 12px; }
-    .meal-right { display: flex; align-items: center; gap: 10px; }
-    .meal-cal { font-weight: 700; font-size: 14px; white-space: nowrap; }
-    .del-btn {
-      background: rgba(254, 226, 226, 0.85);
-      color: var(--danger);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 10px 0 4px;
-    }
-
-    input:not([type="range"]):not([type="checkbox"]), select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 12px;
-      font-size: 16px;
-      background: var(--input-bg);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
-      color: var(--text);
-    }
-
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 6px 0 10px;
-    }
-    .slider-wrap span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      border: 2px solid white;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-    }
-
-    .icon-studio-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-    #iconPreviewCanvas {
-      width: 72px;
-      height: 72px;
-      border-radius: 17px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-      flex-shrink: 0;
-    }
-    .color-dots {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .color-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid white;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      cursor: pointer;
-    }
-    .color-dot.active {
-      outline: 2.5px solid var(--text);
-      transform: scale(1.1);
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: max(12px, env(safe-area-inset-bottom));
-      left: 16px;
-      right: 16px;
-      max-width: 508px;
-      margin: 0 auto;
-      background: linear-gradient(135deg, var(--dock-top), var(--dock-bot));
-      backdrop-filter: blur(var(--blur-amt)) saturate(195%);
-      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(195%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 12px 32px rgba(15, 23, 42, 0.16),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.35);
-      border-radius: 28px;
-      display: flex;
-      justify-content: space-around;
-      padding: 6px;
-      z-index: 20;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 22px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 7px 20px;
-      cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .nav-btn:active { transform: scale(0.92); }
-    .nav-btn span.ico { font-size: 20px; }
-
-    .nav-btn.active {
-      color: var(--primary-dark);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.38));
-      border-color: rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 4px 12px rgba(16, 185, 129, 0.18),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.36);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-sheet {
-      background: linear-gradient(160deg, var(--modal-top), var(--modal-bot));
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.15);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 26px 26px 0 0;
-      padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
-      animation: slideUp 0.22s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .empty-text {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 16px 0;
-    }
-
-    .search-results {
-      max-height: 160px;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      border-radius: 12px;
-      margin-top: 6px;
-      display: none;
-    }
-    .search-results.show { display: block; }
-    .search-item {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .search-item:last-child { border-bottom: none; }
-
-    .chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .chip {
-      background: rgba(236, 253, 245, 0.85);
-      color: var(--primary-dark);
-      border: 1px solid rgba(167, 243, 208, 0.9);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
-    }
-    .chip.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .check-row input { width: 18px; height: 18px; }
-
-    .ai-box {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      background: rgba(240, 253, 244, 0.85);
-      border: 1px solid rgba(187, 247, 208, 0.9);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .ai-box.show { display: flex; }
-    .ai-box img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-    .ai-box small {
-      display: block;
-      font-size: 12px;
-      color: #065f46;
-      line-height: 1.35;
-    }
-
-    .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: white;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      z-index: 90;
-      font-weight: 600;
-      font-size: 16px;
-      text-align: center;
-      padding: 20px;
-    }
-    .loading-overlay.show { display: flex; }
-
-    .toast {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-120px);
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: white;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 100;
-      transition: transform 0.25s ease;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-  </style>
 </head>
 <body>
 
@@ -618,11 +24,12 @@
   <div id="toast" class="toast"></div>
   <div id="aiLoading" class="loading-overlay">
     <div style="font-size:36px;">🤖🍽️</div>
-    <div>Fotoğraf analiz ediliyor...</div>
-    <small style="opacity:0.8; font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
+    <div id="aiLoadingTitle">Fotoğraf analiz ediliyor...</div>
+    <small id="aiLoadingSub" style="opacity:0.8; font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
   </div>
 
   <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handleMealPhoto(event)" />
+  <input type="file" id="barcodePhotoInput" accept="image/*" style="display:none;" onchange="handleBarcodePhoto(event)" />
   <input type="file" id="bgFileInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
 
   <header>
@@ -635,12 +42,15 @@
   </header>
 
   <main>
-    <!-- BUGÜN -->
+    <!-- SEKME 1: BUGÜN -->
     <section id="tab-today" class="tab-page active">
       <div class="card">
         <div class="card-title">
           <span>Günlük Kalori</span>
-          <span id="remainingCalText" style="color: var(--muted); font-weight:600; font-size:13px;"></span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="remainingCalText" style="color: var(--muted); font-weight:600; font-size:12px;"></span>
+            <button class="btn btn-ai btn-sm" onclick="openAiCoach()">🤖 Koç</button>
+          </div>
         </div>
         <div class="cal-big">
           <strong id="caloriesVal">0</strong>
@@ -680,77 +90,113 @@
         </div>
       </div>
 
+      <!-- ARALIKLI ORUÇ -->
+      <div class="card" style="padding:12px 16px;">
+        <div class="fasting-bar">
+          <div style="min-width:0;">
+            <strong style="font-size:14px;">⏱️ Aralıklı Oruç</strong>
+            <div id="fastingStatusText" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <select id="fastPlanSelect" style="width:auto; padding:6px 8px; font-size:13px;" onchange="changeFastPlan(this.value)">
+              <option value="14">14:10</option>
+              <option value="16">16:8</option>
+              <option value="18">18:6</option>
+              <option value="20">20:4</option>
+            </select>
+            <button id="fastToggleBtn" class="btn btn-amber btn-sm" onclick="toggleFasting()">Başlat</button>
+          </div>
+        </div>
+        <div id="fastProgressWrap" class="progress-bg" style="display:none; margin:10px 0 0; height:8px;">
+          <div id="fastProgressBar" class="progress-fill fast"></div>
+        </div>
+      </div>
+
+      <!-- ÖĞÜNLER -->
       <div class="card">
         <div class="card-title">
           <span>Öğünler</span>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-ai" style="padding:6px 10px; font-size:13px;" onclick="triggerPhotoMeal()">📷 Foto</button>
-            <button class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:13px;" onclick="openMealModal()">+ Ekle</button>
+            <button class="btn btn-ai btn-sm" onclick="triggerPhotoMeal()">📷 Foto</button>
+            <button class="btn btn-primary btn-sm" style="width:auto; padding:6px 12px;" onclick="openMealModal()">+ Ekle</button>
           </div>
         </div>
         <div id="mealList"></div>
       </div>
     </section>
 
-    <!-- GEÇMİŞ -->
+    <!-- SEKME 2: GEÇMİŞ -->
     <section id="tab-history" class="tab-page">
       <div class="card">
+        <div class="card-title">📊 Haftalık Özet & Seri</div>
+        <div class="stats-grid">
+          <div class="stat-pill"><strong id="statStreak">0 gün</strong><small>🔥 Takip Serisi</small></div>
+          <div class="stat-pill"><strong id="statAvgCal">0</strong><small>7 Gün Ort. kcal</small></div>
+          <div class="stat-pill"><strong id="statAvgWater">0 L</strong><small>7 Gün Ort. Su</small></div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">
-          <span>Kilo Grafiği</span>
+          <span>⚖️ Kilo Grafiği</span>
           <span id="weightDiffText" style="font-size:13px; color:var(--primary-dark);"></span>
         </div>
         <div id="weightChartBox"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Son Kayıtlar</div>
+        <div class="card-title">
+          <span>📅 Kayıtlar</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" id="histBtnList" class="chip active" style="margin:0;" onclick="setHistoryMode('list')">Liste</button>
+            <button type="button" id="histBtnPhotos" class="chip" style="margin:0;" onclick="setHistoryMode('photos')">📸 Fotoğraflar</button>
+          </div>
+        </div>
         <div id="historyList"></div>
+        <div id="historyPhotos" style="display:none;"></div>
       </div>
     </section>
 
-    <!-- AYARLAR -->
+    <!-- SEKME 3: AYARLAR -->
     <section id="tab-settings" class="tab-page">
-      <!-- AYARLAR ANA MENÜSÜ -->
       <div id="settingsMainView">
         <div class="card menu-link-card" onclick="openSettingsSub('ui')">
           <div class="menu-link-left">
             <div class="menu-link-icon">🎨</div>
             <div>
               <strong>Arayüz Ayarları</strong>
-              <small>Liquid Glass şeffaflık, arka plan ve simge</small>
+              <small>Liquid Glass şeffaflık, arka plan, simge</small>
+            </div>
+          </div>
+          <span class="menu-chevron">›</span>
+        </div>
+
+        <div class="card menu-link-card" onclick="openSettingsSub('goals')">
+          <div class="menu-link-left">
+            <div class="menu-link-icon">🎯</div>
+            <div>
+              <strong>Hedefler & Kalori Hesaplayıcı</strong>
+              <small>Boy/kilo hesaplama ve günlük hedefler</small>
+            </div>
+          </div>
+          <span class="menu-chevron">›</span>
+        </div>
+
+        <div class="card menu-link-card" onclick="openSettingsSub('pro')">
+          <div class="menu-link-left">
+            <div class="menu-link-icon">🚀</div>
+            <div>
+              <strong>AI, Bulut, Widget & Offline</strong>
+              <small>Gemini, Supabase, Kestirmeler ve Offline</small>
             </div>
           </div>
           <span class="menu-chevron">›</span>
         </div>
 
         <div class="card">
-          <div class="card-title">📷 Fotoğraftan Kalori (Gemini AI)</div>
+          <div class="card-title">💾 Veri Yedekleme</div>
           <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Anahtarınız yalnızca bu telefonda saklanır. Ücretsiz anahtarı <strong>aistudio.google.com/apikey</strong> adresinden alabilirsiniz.
-          </p>
-          <label>Gemini API Anahtarı</label>
-          <input type="password" id="apiKeyInput" placeholder="AIza..." />
-          <button class="btn btn-ai" style="width:100%; margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Günlük Hedefler</div>
-          <label>Kalori Hedefi (kcal)</label>
-          <input type="number" id="setCal" />
-          <label>Su Hedefi (ml)</label>
-          <input type="number" id="setWater" />
-          <div class="grid-3">
-            <div><label>Protein (g)</label><input type="number" id="setP" /></div>
-            <div><label>Karb (g)</label><input type="number" id="setC" /></div>
-            <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
-          </div>
-          <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Veri Yedekleme</div>
-          <p style="font-size:13px; color:var(--muted); margin-top:0;">
-            Verileriniz telefonunuzda saklanır. İkonu silmeden önce yedek alabilirsiniz.
+            Verileriniz telefonunuzda saklanır. Düzenli yedek alabilirsiniz.
           </p>
           <div class="btn-row">
             <button class="btn btn-light" style="flex:1;" onclick="exportData()">Yedek İndir</button>
@@ -762,8 +208,8 @@
         </div>
       </div>
 
-      <!-- ARAYÜZ AYARLARI ALT MENÜSÜ -->
-      <div id="settingsUiView" style="display:none;">
+      <!-- ALT MENÜ 1: ARAYÜZ -->
+      <div id="settingsSubUi" style="display:none;">
         <div class="sub-header-bar">
           <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
             <span>‹</span><span>Ayarlar'a Dön</span>
@@ -771,7 +217,6 @@
           <strong style="font-size:15px;">🎨 Arayüz Ayarları</strong>
         </div>
 
-        <!-- LIQUID GLASS ŞEFFAFLIK -->
         <div class="card">
           <div class="card-title">
             <span>🫧 Liquid Glass Şeffaflık</span>
@@ -790,11 +235,10 @@
           </div>
         </div>
 
-        <!-- ARKA PLAN -->
         <div class="card">
           <div class="card-title">🖼️ Arka Plan Resmi</div>
           <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Varsayılan görsel yerine telefonunuzun galerisinden başka bir fotoğraf da seçebilirsiniz.
+            Varsayılan görsel yerine galerinizden başka bir fotoğraf seçebilirsiniz.
           </p>
           <div class="btn-row">
             <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
@@ -802,7 +246,6 @@
           </div>
         </div>
 
-        <!-- SİMGE OLUŞTURUCU -->
         <div class="card">
           <div class="card-title">🎨 Kısayol (Ana Ekran) Simgesi</div>
           <div class="icon-studio-top">
@@ -811,7 +254,6 @@
               Uygulamanın iPhone ana ekranındaki simgesini seçip tasarlayabilirsiniz.
             </div>
           </div>
-
           <div class="chips" id="iconStyleChips">
             <button type="button" class="chip active" data-style="emerald" onclick="selectIconStyle('emerald')">Zümrüt Su</button>
             <button type="button" class="chip" data-style="dark" onclick="selectIconStyle('dark')">Koyu Titanyum</button>
@@ -820,7 +262,6 @@
             <button type="button" class="chip" data-style="minimal" onclick="selectIconStyle('minimal')">Minimal</button>
             <button type="button" class="chip" data-style="custom" onclick="selectIconStyle('custom')">Özel Emoji</button>
           </div>
-
           <div id="customEmojiBox" style="display:none; margin-top:10px;">
             <label>Emoji Seç veya Yaz</label>
             <div class="chips" style="margin-bottom:8px;">
@@ -835,14 +276,143 @@
             <label>Arka Plan Rengi</label>
             <div class="color-dots" id="iconColorDots"></div>
           </div>
-
           <div class="btn-row" style="margin-top:12px;">
             <button class="btn btn-primary" style="flex:1;" onclick="applyAndSaveIcon()">Simgeyi Uygula</button>
             <button class="btn btn-light" onclick="downloadAppIcon()">PNG İndir</button>
           </div>
           <p style="font-size:11px; color:var(--muted); margin:8px 0 0; line-height:1.35;">
-            Yeni seçtiğiniz simgenin ana ekrana gelmesi için "Simgeyi Uygula" dedikten sonra Safari'den <strong>Ana Ekrana Ekle</strong> yapın.
+            Yeni simgenin ana ekrana gelmesi için "Simgeyi Uygula" dedikten sonra Safari'den <strong>Ana Ekrana Ekle</strong> yapın.
           </p>
+        </div>
+      </div>
+
+      <!-- ALT MENÜ 2: HEDEFLER & HESAPLAYICI -->
+      <div id="settingsSubGoals" style="display:none;">
+        <div class="sub-header-bar">
+          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
+            <span>‹</span><span>Ayarlar'a Dön</span>
+          </button>
+          <strong style="font-size:15px;">🎯 Hedefler & Hesaplayıcı</strong>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧮 Akıllı Kalori & Su Hesaplayıcı</div>
+          <div class="grid-2">
+            <div>
+              <label>Cinsiyet</label>
+              <select id="calcSex"><option value="m">Erkek</option><option value="f">Kadın</option></select>
+            </div>
+            <div><label>Yaş</label><input type="number" id="calcAge" placeholder="30" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>Boy (cm)</label><input type="number" id="calcHeight" placeholder="175" /></div>
+            <div><label>Kilo (kg)</label><input type="number" step="0.1" id="calcWeight" placeholder="75" /></div>
+          </div>
+          <label>Aktivite Düzeyi</label>
+          <select id="calcActivity">
+            <option value="1.2">Masa Başı / Az Hareket</option>
+            <option value="1.375">Hafif Aktif (Haftada 1-3 gün)</option>
+            <option value="1.55" selected>Orta Aktif (Haftada 3-5 gün)</option>
+            <option value="1.725">Çok Aktif (Haftada 6-7 gün)</option>
+          </select>
+          <label>Amacınız</label>
+          <select id="calcGoalMode">
+            <option value="-450">Kilo Vermek</option>
+            <option value="0">Kilo Korumak</option>
+            <option value="300">Kas / Kilo Almak</option>
+          </select>
+          <button class="btn btn-primary" style="margin-top:12px;" onclick="calculateSmartGoals()">Hesapla ve Uygula</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✏️ Günlük Hedefleri Düzenle</div>
+          <label>Kalori Hedefi (kcal)</label>
+          <input type="number" id="setCal" />
+          <label>Su Hedefi (ml)</label>
+          <input type="number" id="setWater" />
+          <div class="grid-3">
+            <div><label>Protein (g)</label><input type="number" id="setP" /></div>
+            <div><label>Karb (g)</label><input type="number" id="setC" /></div>
+            <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
+        </div>
+      </div>
+
+      <!-- ALT MENÜ 3: AI, BULUT, WIDGET & OFFLINE -->
+      <div id="settingsSubPro" style="display:none;">
+        <div class="sub-header-bar">
+          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
+            <span>‹</span><span>Ayarlar'a Dön</span>
+          </button>
+          <strong style="font-size:15px;">🚀 AI, Bulut & Otomasyon</strong>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 Gemini AI Anahtarı</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Fotoğraftan kalori, paket etiketi okuma ve AI Koç için gerekir. Ücretsiz anahtar: <strong>aistudio.google.com/apikey</strong>
+          </p>
+          <label>API Anahtarı</label>
+          <input type="password" id="apiKeyInput" placeholder="AIza..." />
+          <button class="btn btn-ai" style="width:100%; margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">☁️ Bulut Senkronizasyonu (Supabase)</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Ücretsiz Supabase hesabınızı bağlayarak verilerinizi bulutta saklayabilir ve canlı widget kurabilirsiniz.
+          </p>
+          <label>Supabase Project URL</label>
+          <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" />
+          <label>Supabase Anon Key</label>
+          <input type="password" id="sbKey" placeholder="eyJ..." />
+          <label>Senkronizasyon Kodu</label>
+          <input type="text" id="sbSyncId" placeholder="Örn: diyetim-ahmet" />
+          <div class="btn-row">
+            <button class="btn btn-light" style="flex:1;" onclick="saveCloudConfig()">Kaydet</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="cloudPush()">Buluta Yükle</button>
+            <button class="btn btn-blue" style="flex:1;" onclick="cloudPull()">Buluttan Çek</button>
+          </div>
+          <details>
+            <summary>Supabase Kurulum & Canlı Scriptable Widget Kodu</summary>
+            <p style="font-size:11px; color:var(--muted); margin:6px 0;">
+              1. <strong>supabase.com</strong>'da ücretsiz proje açıp SQL Editor'e şunu yapıştırın:
+            </p>
+            <pre class="mini-code">create table if not exists diyetim_sync (
+  sync_id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table diyetim_sync enable row level security;
+create policy "open_sync" on diyetim_sync for all using (true) with check (true);</pre>
+            <p style="font-size:11px; color:var(--muted); margin:6px 0;">
+              2. iPhone'a ücretsiz <strong>Scriptable</strong> uygulamasını indirip widget kodunu kopyalayın:
+            </p>
+            <button class="btn btn-ai btn-sm" style="width:100%;" onclick="copyScriptableCode()">📋 Scriptable Canlı Widget Kodunu Kopyala</button>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔔 Kestirmeler Widget & Hatırlatıcı</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            iPhone <strong>Kestirmeler</strong> uygulamasında "URL Aç" diyerek ana ekrana tek dokunuşluk butonlar koyabilir, Otomasyon sekmesinden saatlik su hatırlatıcı bildirimleri kurabilirsiniz.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyActionUrl('su=250', '💧 +250 ml Su linki kopyalandı')">💧 Su (+250ml) Linki</button>
+            <button class="btn btn-light btn-sm" style="flex:1;" onclick="copyActionUrl('ekle=1', '🍽️ Hızlı Öğün linki kopyalandı')">🍽️ Öğün Linki</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📲 Offline (İnternetsiz) Çalışma</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Uygulamanın uçak modunda bile açılması için bu 2 dosyayı indirip GitHub'daki <code>diyetim</code> klasörüne yükleyin:
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-light" style="flex:1;" onclick="downloadManifestFile()">manifest.json İndir</button>
+            <button class="btn btn-light" style="flex:1;" onclick="downloadSwFile()">sw.js İndir</button>
+          </div>
         </div>
       </div>
     </section>
@@ -860,33 +430,42 @@
     </button>
   </nav>
 
+  <!-- ÖĞÜN EKLEME MODALI -->
   <div id="mealModal" class="modal-backdrop" onclick="if(event.target===this) closeMealModal()">
     <div class="modal-sheet">
       <div class="card-title">
         <span>Öğün Ekle</span>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-ai" style="padding:4px 10px; font-size:13px;" onclick="triggerPhotoMeal()">📷 Foto</button>
-          <button type="button" class="btn btn-light" style="padding:4px 10px;" onclick="closeMealModal()">Kapat</button>
-        </div>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeMealModal()">Kapat</button>
       </div>
-
+      <div class="quick-strip">
+        <button type="button" class="btn btn-ai btn-sm" onclick="triggerPhotoMeal()">📷 Foto</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="toggleBarcodePanel()">📦 Barkod</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="copyYesterdayMeals()">📋 Dünü Kopyala</button>
+      </div>
+      <div id="barcodePanel" class="panel-box">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+          Barkod numarasını yazın veya paket arkası besin tablosunu çekin:
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="number" id="barcodeInput" placeholder="Örn: 869050401..." style="flex:1;" />
+          <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="lookupBarcode()">Ara</button>
+        </div>
+        <button type="button" class="btn btn-ai btn-sm" style="width:100%; margin-top:8px;" onclick="triggerBarcodePhoto()">📷 Barkod / Besin Etiketi Çek</button>
+      </div>
       <div id="aiPreviewBox" class="ai-box">
         <img id="aiPreviewImg" src="" alt="" />
         <div>
-          <strong style="font-size:13px; color:#065f46;">🤖 AI Tahmini</strong>
+          <strong style="font-size:13px; color:#065f46;">🤖 AI / Ürün Bilgisi</strong>
           <small id="aiNoteText"></small>
         </div>
       </div>
-
       <label>Hazır Listeden Ara (isteğe bağlı)</label>
       <input type="text" id="foodSearch" placeholder="Örn: yumurta, tavuk, pilav..." oninput="searchFoods()" />
       <div id="searchResults" class="search-results"></div>
-
       <div id="favSection" style="display:none; margin-top:10px;">
         <small style="color:var(--muted); font-weight:600;">⭐ Favorilerim:</small>
         <div id="favChips" class="chips"></div>
       </div>
-
       <div id="portionRow" style="display:none; margin-top:10px;">
         <small style="color:var(--muted); font-weight:600;">Porsiyon Seç:</small>
         <div class="chips">
@@ -896,7 +475,6 @@
           <button type="button" class="chip" onclick="applyMultiplier(2, this)">2x</button>
         </div>
       </div>
-
       <label>Öğün Türü</label>
       <select id="mealType">
         <option value="Kahvaltı">Kahvaltı</option>
@@ -904,976 +482,43 @@
         <option value="Akşam">Akşam Yemeği</option>
         <option value="Ara Öğün">Ara Öğün</option>
       </select>
-
       <label>Yemek Adı</label>
       <input type="text" id="mealName" placeholder="Örn: 2 Haşlanmış Yumurta" />
-
       <label>Kalori (kcal)</label>
       <input type="number" id="mealCal" placeholder="Örn: 155" />
-
       <div class="grid-3">
         <div><label>Protein (g)</label><input type="number" id="mealP" placeholder="0" /></div>
         <div><label>Karb (g)</label><input type="number" id="mealC" placeholder="0" /></div>
         <div><label>Yağ (g)</label><input type="number" id="mealF" placeholder="0" /></div>
       </div>
-
       <label class="check-row">
         <input type="checkbox" id="saveFavCheck" />
         <span>Bunu favorilerime kaydet</span>
       </label>
-
       <button class="btn btn-primary" style="margin-top:14px;" onclick="addMeal()">Ekle</button>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'diyetim_v1';
-    const API_KEY_STORAGE = 'diyetim_gemini_key';
-    const BG_STORAGE = 'diyetim_bg_img';
-    const GLASS_STORAGE = 'diyetim_glass_lvl';
-    const ICON_STORAGE = 'diyetim_icon_cfg';
-
-    const ICON_PALETTES = [
-      ['#10b981', '#0284c7'],
-      ['#0f172a', '#1e293b'],
-      ['#38bdf8', '#2563eb'],
-      ['#fb7185', '#f97316'],
-      ['#a855f7', '#ec4899'],
-      ['#f59e0b', '#ea580c'],
-      ['#f8fafc', '#cbd5e1']
-    ];
-
-    let iconCfg = loadIconCfg();
-
-    function loadIconCfg() {
-      try {
-        const raw = localStorage.getItem(ICON_STORAGE);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { style: 'emerald', emoji: '🥗', paletteIdx: 0 };
-    }
-
-    function drawIconCanvas(cfg) {
-      const canvas = document.getElementById('iconPreviewCanvas');
-      if (!canvas) return null;
-      const ctx = canvas.getContext('2d');
-      const W = 180;
-      ctx.clearRect(0, 0, W, W);
-
-      const g = ctx.createLinearGradient(0, 0, W, W);
-      if (cfg.style === 'emerald') {
-        g.addColorStop(0, '#059669'); g.addColorStop(0.55, '#10b981'); g.addColorStop(1, '#0ea5e9');
-      } else if (cfg.style === 'dark') {
-        g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e293b');
-      } else if (cfg.style === 'aqua') {
-        g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#0369a1');
-      } else if (cfg.style === 'coral') {
-        g.addColorStop(0, '#fb7185'); g.addColorStop(1, '#f97316');
-      } else if (cfg.style === 'minimal') {
-        g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e2e8f0');
-      } else {
-        const pal = ICON_PALETTES[cfg.paletteIdx || 0] || ICON_PALETTES[0];
-        g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
-      }
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, W);
-
-      const shine = ctx.createRadialGradient(50, 38, 8, 70, 60, 130);
-      shine.addColorStop(0, 'rgba(255,255,255,0.34)');
-      shine.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = shine;
-      ctx.fillRect(0, 0, W, W);
-
-      ctx.save();
-      if (cfg.style === 'emerald') {
-        ctx.beginPath();
-        ctx.arc(90, 92, 54, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 11;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(90, 92, 54, -Math.PI / 2, Math.PI * 1.15);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 11;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(90, 58);
-        ctx.bezierCurveTo(112, 84, 114, 108, 90, 116);
-        ctx.bezierCurveTo(66, 108, 68, 84, 90, 58);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-      } else if (cfg.style === 'dark') {
-        ctx.beginPath();
-        ctx.arc(90, 90, 56, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(16,185,129,0.22)';
-        ctx.lineWidth = 12;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(90, 90, 56, -Math.PI / 2, Math.PI * 1.1);
-        ctx.strokeStyle = '#34d399';
-        ctx.lineWidth = 12;
-        ctx.lineCap = 'round';
-        ctx.shadowColor = '#10b981';
-        ctx.shadowBlur = 16;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 54px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('D', 90, 93);
-      } else if (cfg.style === 'aqua') {
-        ctx.beginPath();
-        ctx.moveTo(0, 126);
-        ctx.quadraticCurveTo(45, 110, 90, 126);
-        ctx.quadraticCurveTo(135, 142, 180, 126);
-        ctx.lineTo(180, 180);
-        ctx.lineTo(0, 180);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(90, 38);
-        ctx.bezierCurveTo(126, 82, 130, 124, 90, 136);
-        ctx.bezierCurveTo(50, 124, 54, 82, 90, 38);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(79, 98, 7, 0, Math.PI * 2);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fill();
-      } else if (cfg.style === 'coral') {
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(76, 98, 32, 0, Math.PI * 2);
-        ctx.arc(104, 98, 32, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(52, 112);
-        ctx.quadraticCurveTo(90, 152, 128, 112);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(102, 52, 14, 7, -0.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#d1fae5';
-        ctx.fill();
-      } else if (cfg.style === 'minimal') {
-        ctx.beginPath();
-        ctx.arc(90, 90, 52, 0, Math.PI * 2);
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 12;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(90, 90, 52, -Math.PI / 2, Math.PI * 0.95);
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 12;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('D', 90, 93);
-      } else {
-        ctx.font = '86px -apple-system, BlinkMacSystemFont, "Apple Color Emoji", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(cfg.emoji || '🥗', 90, 95);
-      }
-      ctx.restore();
-      return canvas.toDataURL('image/png');
-    }
-
-    function updateAppleTouchIconTag(dataUrl) {
-      if (!dataUrl) return;
-      const head = document.head;
-      const old = document.getElementById('appleTouchIcon');
-      if (old) head.removeChild(old);
-      const link = document.createElement('link');
-      link.id = 'appleTouchIcon';
-      link.rel = 'apple-touch-icon';
-      link.sizes = '180x180';
-      link.href = dataUrl;
-      head.appendChild(link);
-    }
-
-    function renderIconStudio() {
-      document.querySelectorAll('#iconStyleChips .chip').forEach(b => {
-        b.classList.toggle('active', b.dataset.style === iconCfg.style);
-      });
-      document.getElementById('customEmojiBox').style.display =
-        iconCfg.style === 'custom' ? 'block' : 'none';
-      document.getElementById('customEmojiInput').value = iconCfg.emoji || '🥗';
-
-      const dots = document.getElementById('iconColorDots');
-      dots.innerHTML = ICON_PALETTES.map((p, i) => `
-        <button type="button" class="color-dot ${i === (iconCfg.paletteIdx || 0) ? 'active' : ''}"
-          style="background: linear-gradient(135deg, ${p[0]}, ${p[1]});"
-          onclick="setIconPalette(${i})"></button>
-      `).join('');
-
-      drawIconCanvas(iconCfg);
-    }
-
-    function selectIconStyle(style) {
-      iconCfg.style = style;
-      renderIconStudio();
-    }
-
-    function setCustomEmoji(em) {
-      iconCfg.emoji = em;
-      document.getElementById('customEmojiInput').value = em;
-      drawIconCanvas(iconCfg);
-    }
-
-    function onCustomEmojiInput(val) {
-      iconCfg.emoji = val.trim() || '🥗';
-      drawIconCanvas(iconCfg);
-    }
-
-    function setIconPalette(idx) {
-      iconCfg.paletteIdx = idx;
-      renderIconStudio();
-    }
-
-    function applyAndSaveIcon() {
-      localStorage.setItem(ICON_STORAGE, JSON.stringify(iconCfg));
-      const dataUrl = drawIconCanvas(iconCfg);
-      updateAppleTouchIconTag(dataUrl);
-      showToast('🎨 Simge güncellendi! Safari’den Ana Ekrana ekleyebilirsiniz');
-    }
-
-    function downloadAppIcon() {
-      const dataUrl = drawIconCanvas(iconCfg);
-      if (!dataUrl) return;
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = 'apple-touch-icon.png';
-      a.click();
-      showToast('⬇️ apple-touch-icon.png indirildi');
-    }
-
-    function initIcon() {
-      renderIconStudio();
-      const dataUrl = drawIconCanvas(iconCfg);
-      updateAppleTouchIconTag(dataUrl);
-    }
-
-    function openSettingsSub(view) {
-      const mainV = document.getElementById('settingsMainView');
-      const uiV = document.getElementById('settingsUiView');
-      if (view === 'ui') {
-        mainV.style.display = 'none';
-        uiV.style.display = 'block';
-        renderIconStudio();
-      } else {
-        uiV.style.display = 'none';
-        mainV.style.display = 'block';
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const FOOD_DB = [
-      { name: "Haşlanmış Yumurta (1 adet)", cal: 78, p: 6, c: 1, f: 5 },
-      { name: "Omlet / Menemen (1 porsiyon)", cal: 220, p: 13, c: 6, f: 16 },
-      { name: "Beyaz Peynir (1 dilim / 30g)", cal: 85, p: 5, c: 1, f: 7 },
-      { name: "Kaşar Peyniri (1 dilim / 25g)", cal: 90, p: 6, c: 1, f: 7 },
-      { name: "Zeytin (5 adet)", cal: 45, p: 0, c: 1, f: 5 },
-      { name: "Tam Buğday Ekmeği (1 dilim)", cal: 70, p: 3, c: 13, f: 1 },
-      { name: "Beyaz Ekmek (1 dilim)", cal: 80, p: 2, c: 16, f: 1 },
-      { name: "Simit (1 adet)", cal: 290, p: 9, c: 52, f: 5 },
-      { name: "Yulaf Ezmesi (40g / 4 kaşık)", cal: 150, p: 5, c: 27, f: 3 },
-      { name: "Süt Yarım Yağlı (1 bardak)", cal: 95, p: 6, c: 10, f: 3 },
-      { name: "Yoğurt (1 kase / 150g)", cal: 95, p: 6, c: 7, f: 5 },
-      { name: "Süzme Yoğurt (2 kaşık / 100g)", cal: 115, p: 9, c: 4, f: 7 },
-      { name: "Tavuk Göğsü Izgara (100g)", cal: 165, p: 31, c: 0, f: 4 },
-      { name: "Tavuk Göğsü Izgara (150g)", cal: 248, p: 46, c: 0, f: 6 },
-      { name: "Köfte Izgara (4 adet / 120g)", cal: 280, p: 22, c: 6, f: 18 },
-      { name: "Kırmızı Et / Biftek (150g)", cal: 310, p: 36, c: 0, f: 18 },
-      { name: "Somon / Balık Izgara (150g)", cal: 290, p: 30, c: 0, f: 18 },
-      { name: "Ton Balığı Light (1 kutu / 80g)", cal: 95, p: 21, c: 0, f: 1 },
-      { name: "Pirinç Pilavı (1 porsiyon)", cal: 240, p: 4, c: 42, f: 6 },
-      { name: "Bulgur Pilavı (1 porsiyon)", cal: 195, p: 5, c: 34, f: 4 },
-      { name: "Makarna Haşlanmış (1 tabak)", cal: 250, p: 8, c: 48, f: 3 },
-      { name: "Mercimek Çorbası (1 kase)", cal: 140, p: 7, c: 20, f: 3 },
-      { name: "Kuru Fasulye / Nohut (1 porsiyon)", cal: 260, p: 13, c: 36, f: 7 },
-      { name: "Zeytinyağlı Sebze Yemeği (1 porsiyon)", cal: 170, p: 4, c: 14, f: 11 },
-      { name: "Mevsim Salata (1 kase, yağsız)", cal: 45, p: 2, c: 8, f: 0 },
-      { name: "Zeytinyağı (1 tatlı kaşığı)", cal: 45, p: 0, c: 0, f: 5 },
-      { name: "Avokado (yarım adet)", cal: 120, p: 2, c: 6, f: 11 },
-      { name: "Muz (1 orta boy)", cal: 105, p: 1, c: 27, f: 0 },
-      { name: "Elma (1 orta boy)", cal: 80, p: 0, c: 21, f: 0 },
-      { name: "Badem / Fındık (10 adet)", cal: 75, p: 3, c: 2, f: 7 },
-      { name: "Ceviz (3 tam adet)", cal: 80, p: 2, c: 2, f: 8 },
-      { name: "Bitter Çikolata (2 kare / 20g)", cal: 110, p: 2, c: 9, f: 7 },
-      { name: "Türk Kahvesi / Sade Filtre Kahve", cal: 5, p: 0, c: 1, f: 0 },
-      { name: "Sütlü Latte (1 orta bardak)", cal: 135, p: 7, c: 11, f: 7 }
-    ];
-
-    let state = loadState();
-    let currentDate = getTodayStr();
-    let currentSearchMatches = [];
-    let selectedBaseFood = null;
-
-    function loadState() {
-      let base = {
-        goals: { calories: 2000, protein: 120, carbs: 200, fat: 65, water: 2500 },
-        days: {},
-        favorites: []
-      };
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          base = { ...base, ...parsed, goals: { ...base.goals, ...(parsed.goals || {}) } };
-          if (!Array.isArray(base.favorites)) base.favorites = [];
-        }
-      } catch (e) {}
-      return base;
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function applyGlass(rawVal, save = true) {
-      const val = Math.max(20, Math.min(92, Number(rawVal) || 20));
-      const a = val / 100;
-      const root = document.documentElement.style;
-
-      const cardTop = Math.min(0.96, a + 0.14).toFixed(2);
-      const cardBot = Math.max(0.14, a - 0.12).toFixed(2);
-      const dockTop = Math.min(0.94, a + 0.08).toFixed(2);
-      const dockBot = Math.max(0.12, a - 0.18).toFixed(2);
-      const hdr1 = Math.min(0.94, Math.max(0.28, a + 0.06)).toFixed(2);
-      const hdr2 = Math.min(0.90, Math.max(0.22, a - 0.04)).toFixed(2);
-      const modTop = Math.min(0.96, Math.max(0.58, a + 0.24)).toFixed(2);
-      const modBot = Math.min(0.92, Math.max(0.42, a + 0.12)).toFixed(2);
-      const inpBg = Math.min(0.92, Math.max(0.36, a + 0.12)).toFixed(2);
-      const blur = Math.round(10 + a * 18);
-
-      root.setProperty('--card-top', `rgba(255, 255, 255, ${cardTop})`);
-      root.setProperty('--card-bot', `rgba(255, 255, 255, ${cardBot})`);
-      root.setProperty('--dock-top', `rgba(255, 255, 255, ${dockTop})`);
-      root.setProperty('--dock-bot', `rgba(255, 255, 255, ${dockBot})`);
-      root.setProperty('--header-c1', `rgba(16, 185, 129, ${hdr1})`);
-      root.setProperty('--header-c2', `rgba(14, 165, 233, ${hdr2})`);
-      root.setProperty('--modal-top', `rgba(255, 255, 255, ${modTop})`);
-      root.setProperty('--modal-bot', `rgba(255, 255, 255, ${modBot})`);
-      root.setProperty('--input-bg', `rgba(255, 255, 255, ${inpBg})`);
-      root.setProperty('--blur-amt', `${blur}px`);
-
-      const slider = document.getElementById('glassRange');
-      if (slider) slider.value = val;
-
-      const label = document.getElementById('glassLabel');
-      if (label) {
-        let txt = 'Dengeli';
-        if (val <= 34) txt = 'Çok Şeffaf';
-        else if (val <= 54) txt = 'Orta Şeffaf';
-        else if (val >= 78) txt = 'Az Şeffaf';
-        label.textContent = `${txt} (%${val})`;
-      }
-
-      document.querySelectorAll('#glassPresets .chip').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.val) === val);
-      });
-
-      if (save) localStorage.setItem(GLASS_STORAGE, String(val));
-    }
-
-    function initGlass() {
-      const saved = localStorage.getItem(GLASS_STORAGE);
-      applyGlass(saved !== null ? Number(saved) : 20, false);
-    }
-
-    function applyBg() {
-      const bg = localStorage.getItem(BG_STORAGE);
-      const layer = document.getElementById('bgLayer');
-      if (bg) {
-        layer.style.backgroundImage = `url(${bg})`;
-        document.body.classList.add('has-bg');
-      } else {
-        layer.style.backgroundImage = '';
-        document.body.classList.remove('has-bg');
-      }
-    }
-
-    async function handleBgUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const { dataUrl } = await compressImageToBase64(file, 1200);
-        localStorage.setItem(BG_STORAGE, dataUrl);
-        applyBg();
-        showToast('🖼️ Arka plan güncellendi');
-      } catch (err) {
-        showToast('❌ Resim yüklenemedi');
-      }
-      e.target.value = '';
-    }
-
-    function clearBg() {
-      localStorage.removeItem(BG_STORAGE);
-      applyBg();
-      showToast('Arka plan varsayılana döndü');
-    }
-
-    function getApiKey() {
-      return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
-    }
-
-    function saveApiKey() {
-      const val = document.getElementById('apiKeyInput').value.trim();
-      localStorage.setItem(API_KEY_STORAGE, val);
-      showToast(val ? '🤖 API anahtarı kaydedildi' : 'API anahtarı temizlendi');
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
-    }
-
-    function getTodayStr(dateObj = new Date()) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function getDayData(dateStr) {
-      if (!state.days[dateStr]) {
-        state.days[dateStr] = { meals: [], water: 0, weight: null };
-      }
-      return state.days[dateStr];
-    }
-
-    function changeDay(offset) {
-      const parts = currentDate.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      dt.setDate(dt.getDate() + offset);
-      currentDate = getTodayStr(dt);
-      render();
-    }
-
-    function formatDateLabel(dateStr) {
-      if (dateStr === getTodayStr()) return 'Bugün';
-      const parts = dateStr.split('-');
-      return `${parts[2]}.${parts[1]}.${parts[0]}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function suggestMealTypeByHour() {
-      const h = new Date().getHours();
-      if (h >= 5 && h < 11) return 'Kahvaltı';
-      if (h >= 11 && h < 16) return 'Öğle';
-      if (h >= 16 && h < 22) return 'Akşam';
-      return 'Ara Öğün';
-    }
-
-    function render() {
-      const day = getDayData(currentDate);
-      const g = state.goals;
-
-      document.getElementById('selectedDateText').textContent = formatDateLabel(currentDate);
-
-      let totalCal = 0, totalP = 0, totalC = 0, totalF = 0;
-      day.meals.forEach(m => {
-        totalCal += Number(m.cal || 0);
-        totalP += Number(m.p || 0);
-        totalC += Number(m.c || 0);
-        totalF += Number(m.f || 0);
-      });
-
-      document.getElementById('caloriesVal').textContent = totalCal;
-      document.getElementById('caloriesGoalText').textContent = `/ ${g.calories} kcal`;
-
-      const rem = g.calories - totalCal;
-      document.getElementById('remainingCalText').textContent =
-        rem >= 0 ? `${rem} kcal kaldı` : `${Math.abs(rem)} kcal aşıldı`;
-
-      const calPct = Math.min(100, Math.round((totalCal / (g.calories || 1)) * 100));
-      const calBar = document.getElementById('calProgressBar');
-      calBar.style.width = calPct + '%';
-      calBar.classList.toggle('over', totalCal > g.calories);
-
-      document.getElementById('proteinText').textContent = `${totalP} / ${g.protein}g`;
-      document.getElementById('carbsText').textContent = `${totalC} / ${g.carbs}g`;
-      document.getElementById('fatText').textContent = `${totalF} / ${g.fat}g`;
-
-      document.getElementById('waterText').textContent = `${day.water} ml`;
-      document.getElementById('waterGoalText').textContent = `Hedef: ${g.water} ml`;
-      const waterPct = Math.min(100, Math.round((day.water / (g.water || 1)) * 100));
-      document.getElementById('waterProgressBar').style.width = waterPct + '%';
-
-      document.getElementById('weightInput').value = day.weight ?? '';
-
-      const mealList = document.getElementById('mealList');
-      if (day.meals.length === 0) {
-        mealList.innerHTML = `<div class="empty-text">Bugün henüz öğün eklenmedi.</div>`;
-      } else {
-        mealList.innerHTML = day.meals.map(m => `
-          <div class="meal-item">
-            <div class="meal-info">
-              <strong>${escapeHtml(m.name)}</strong>
-              <small>${escapeHtml(m.type)} • P:${m.p}g K:${m.c}g Y:${m.f}g</small>
-            </div>
-            <div class="meal-right">
-              <span class="meal-cal">${m.cal} kcal</span>
-              <button class="del-btn" onclick="deleteMeal(${m.id})">Sil</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('setCal').value = g.calories;
-      document.getElementById('setWater').value = g.water;
-      document.getElementById('setP').value = g.protein;
-      document.getElementById('setC').value = g.carbs;
-      document.getElementById('setF').value = g.fat;
-      document.getElementById('apiKeyInput').value = getApiKey();
-
-      renderWeightChart();
-      renderHistory();
-    }
-
-    function renderWeightChart() {
-      const box = document.getElementById('weightChartBox');
-      const diffEl = document.getElementById('weightDiffText');
-      const points = Object.keys(state.days)
-        .sort()
-        .filter(k => state.days[k].weight !== null && state.days[k].weight !== undefined)
-        .map(k => ({ date: k, w: Number(state.days[k].weight) }))
-        .slice(-14);
-
-      if (points.length < 2) {
-        diffEl.textContent = '';
-        box.innerHTML = `<div class="empty-text">Grafik için en az 2 farklı gün kilo kaydedin.</div>`;
-        return;
-      }
-
-      const diff = (points[points.length - 1].w - points[0].w).toFixed(1);
-      diffEl.textContent = (diff > 0 ? `+${diff}` : diff) + ' kg';
-
-      const minW = Math.min(...points.map(p => p.w));
-      const maxW = Math.max(...points.map(p => p.w));
-      const span = maxW - minW || 1;
-
-      const W = 320, H = 100, padX = 16, padY = 16;
-      const coords = points.map((p, i) => {
-        const x = padX + (i / (points.length - 1)) * (W - padX * 2);
-        const y = H - padY - ((p.w - minW) / span) * (H - padY * 2);
-        return { x, y, w: p.w };
-      });
-
-      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-      const circles = coords.map(c =>
-        `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#10b981" />`
-      ).join('');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:110px; display:block;">
-          <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
-          ${circles}
-        </svg>
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-          <span>İlk: ${points[0].w} kg</span>
-          <span>Min: ${minW} / Maks: ${maxW} kg</span>
-          <span>Son: ${points[points.length - 1].w} kg</span>
-        </div>
-      `;
-    }
-
-    function renderHistory() {
-      const container = document.getElementById('historyList');
-      const keys = Object.keys(state.days).sort().reverse();
-      const nonEmpty = keys.filter(k => {
-        const d = state.days[k];
-        return d.meals.length > 0 || d.water > 0 || d.weight !== null;
-      });
-
-      if (nonEmpty.length === 0) {
-        container.innerHTML = `<div class="empty-text">Henüz geçmiş kaydı yok.</div>`;
-        return;
-      }
-
-      container.innerHTML = nonEmpty.map(k => {
-        const d = state.days[k];
-        const cal = d.meals.reduce((s, m) => s + Number(m.cal || 0), 0);
-        const w = d.weight ? ` • ⚖️ ${d.weight} kg` : '';
-        return `
-          <div class="meal-item" style="cursor:pointer;" onclick="jumpToDate('${k}')">
-            <div class="meal-info">
-              <strong>${formatDateLabel(k)}</strong>
-              <small>💧 ${d.water} ml${w}</small>
-            </div>
-            <div class="meal-cal">${cal} kcal</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function jumpToDate(dateStr) {
-      currentDate = dateStr;
-      showTab('today', document.querySelector('.nav-btn'));
-      render();
-    }
-
-    function addWater(amount) {
-      const day = getDayData(currentDate);
-      day.water = Math.max(0, day.water + amount);
-      saveState();
-      render();
-      if (amount > 0) showToast(`💧 +${amount} ml su eklendi`);
-    }
-
-    function saveWeight() {
-      const val = parseFloat(document.getElementById('weightInput').value);
-      const day = getDayData(currentDate);
-      day.weight = isNaN(val) ? null : val;
-      saveState();
-      render();
-      showToast('⚖️ Kilo kaydedildi');
-    }
-
-    function openMealModal(keepAiBox = false) {
-      document.getElementById('foodSearch').value = '';
-      document.getElementById('searchResults').classList.remove('show');
-      document.getElementById('saveFavCheck').checked = false;
-      document.getElementById('mealType').value = suggestMealTypeByHour();
-      if (!keepAiBox) {
-        document.getElementById('aiPreviewBox').classList.remove('show');
-        document.getElementById('portionRow').style.display = 'none';
-        selectedBaseFood = null;
-      }
-      renderFavorites();
-      document.getElementById('mealModal').classList.add('open');
-    }
-
-    function closeMealModal() {
-      document.getElementById('mealModal').classList.remove('open');
-    }
-
-    function triggerPhotoMeal() {
-      if (!getApiKey()) {
-        closeMealModal();
-        const settingsBtn = document.querySelectorAll('.nav-btn')[2];
-        showTab('settings', settingsBtn);
-        showToast('Önce Ayarlar’dan Gemini API anahtarını girin');
-        return;
-      }
-      const inp = document.getElementById('photoInput');
-      inp.value = '';
-      inp.click();
-    }
-
-    function compressImageToBase64(file, maxDim = 800) {
-      return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width, h = img.height;
-          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          URL.revokeObjectURL(url);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
-          const base64 = dataUrl.split(',')[1];
-          resolve({ base64, dataUrl });
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error('Görsel okunamadı'));
-        };
-        img.src = url;
-      });
-    }
-
-    async function callGeminiVision(apiKey, model, base64) {
-      const prompt = `Sen bir diyetisyen yapay zekasın. Bu fotoğraftaki yiyecek ve içecekleri incele, porsiyonlarını görselden tahmin et ve toplam besin değerlerini hesapla.
-SADECE şu JSON formatında yanıt ver:
-{"name":"Türkçe kısa yemek özeti","cal":0,"p":0,"c":0,"f":0,"note":"Tahmin edilen porsiyon açıklaması"}
-Eğer fotoğrafta yiyecek yoksa name için "Yiyecek tespit edilemedi", sayılar için 0 yaz.`;
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType: 'image/jpeg', data: base64 } }
-              ]
-            }],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              temperature: 0.2
-            }
-          })
-        }
-      );
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-      }
-
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const cleaned = rawText.replace(/```json|```/gi, '').trim();
-      return JSON.parse(cleaned);
-    }
-
-    async function handleMealPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const apiKey = getApiKey();
-      const loader = document.getElementById('aiLoading');
-      loader.classList.add('show');
-
-      try {
-        const { base64, dataUrl } = await compressImageToBase64(file);
-        let result;
-        try {
-          result = await callGeminiVision(apiKey, 'gemini-3.8-flash', base64);
-        } catch (firstErr) {
-          result = await callGeminiVision(apiKey, 'gemini-3.5-flash-lite', base64);
-        }
-
-        const item = Array.isArray(result) ? result[0] : result;
-        const food = {
-          name: item.name || 'Tabak',
-          cal: Math.round(Number(item.cal) || 0),
-          p: Math.round(Number(item.p) || 0),
-          c: Math.round(Number(item.c) || 0),
-          f: Math.round(Number(item.f) || 0)
-        };
-
-        document.getElementById('aiPreviewImg').src = dataUrl;
-        document.getElementById('aiNoteText').textContent = item.note || 'Porsiyonu aşağıdan kontrol edip ekleyebilirsiniz.';
-        document.getElementById('aiPreviewBox').classList.add('show');
-
-        fillFoodFields(food);
-        openMealModal(true);
-        showToast('✨ Kalori tahmin edildi!');
-      } catch (err) {
-        showToast('❌ Analiz hatası: ' + (err.message || 'Tekrar deneyin'));
-      } finally {
-        loader.classList.remove('show');
-      }
-    }
-
-    function renderFavorites() {
-      const sec = document.getElementById('favSection');
-      const box = document.getElementById('favChips');
-      if (!state.favorites || state.favorites.length === 0) {
-        sec.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      box.innerHTML = state.favorites.map((f, i) =>
-        `<button type="button" class="chip" onclick="pickFav(${i})">${escapeHtml(f.name)} (${f.cal})</button>`
-      ).join('');
-    }
-
-    function searchFoods() {
-      const q = document.getElementById('foodSearch').value.trim().toLowerCase();
-      const box = document.getElementById('searchResults');
-      if (!q) {
-        box.classList.remove('show');
-        return;
-      }
-      currentSearchMatches = FOOD_DB.filter(f => f.name.toLowerCase().includes(q));
-      if (currentSearchMatches.length === 0) {
-        box.innerHTML = `<div class="search-item" style="color:var(--muted);">Eşleşme yok — aşağıdan elle girebilirsiniz</div>`;
-      } else {
-        box.innerHTML = currentSearchMatches.map((f, i) =>
-          `<div class="search-item" onclick="pickFood(${i})">
-            <span>${escapeHtml(f.name)}</span>
-            <strong>${f.cal} kcal</strong>
-          </div>`
-        ).join('');
-      }
-      box.classList.add('show');
-    }
-
-    function fillFoodFields(food) {
-      selectedBaseFood = { ...food };
-      document.getElementById('mealName').value = food.name;
-      document.getElementById('mealCal').value = food.cal;
-      document.getElementById('mealP').value = food.p;
-      document.getElementById('mealC').value = food.c;
-      document.getElementById('mealF').value = food.f;
-      document.getElementById('searchResults').classList.remove('show');
-      document.getElementById('portionRow').style.display = 'block';
-      document.querySelectorAll('#portionRow .chip').forEach((c, i) => {
-        c.classList.toggle('active', i === 1);
-      });
-    }
-
-    function pickFood(idx) {
-      if (currentSearchMatches[idx]) fillFoodFields(currentSearchMatches[idx]);
-    }
-
-    function pickFav(idx) {
-      if (state.favorites[idx]) fillFoodFields(state.favorites[idx]);
-    }
-
-    function applyMultiplier(mult, btn) {
-      if (!selectedBaseFood) return;
-      document.querySelectorAll('#portionRow .chip').forEach(c => c.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('mealName').value = mult === 1 ? selectedBaseFood.name : `${selectedBaseFood.name} (${mult}x)`;
-      document.getElementById('mealCal').value = Math.round(selectedBaseFood.cal * mult);
-      document.getElementById('mealP').value = Math.round(selectedBaseFood.p * mult);
-      document.getElementById('mealC').value = Math.round(selectedBaseFood.c * mult);
-      document.getElementById('mealF').value = Math.round(selectedBaseFood.f * mult);
-    }
-
-    function addMeal() {
-      const type = document.getElementById('mealType').value;
-      const name = document.getElementById('mealName').value.trim();
-      const cal = Number(document.getElementById('mealCal').value || 0);
-      const p = Number(document.getElementById('mealP').value || 0);
-      const c = Number(document.getElementById('mealC').value || 0);
-      const f = Number(document.getElementById('mealF').value || 0);
-
-      if (!name) {
-        showToast('Lütfen yemek adını yazın');
-        return;
-      }
-
-      const day = getDayData(currentDate);
-      day.meals.push({ id: Date.now(), type, name, cal, p, c, f });
-
-      if (document.getElementById('saveFavCheck').checked) {
-        const exists = state.favorites.some(x => x.name.toLowerCase() === name.toLowerCase());
-        if (!exists) {
-          state.favorites.unshift({ name, cal, p, c, f });
-          state.favorites = state.favorites.slice(0, 12);
-        }
-      }
-
-      saveState();
-      document.getElementById('mealName').value = '';
-      document.getElementById('mealCal').value = '';
-      document.getElementById('mealP').value = '';
-      document.getElementById('mealC').value = '';
-      document.getElementById('mealF').value = '';
-
-      closeMealModal();
-      render();
-      showToast('🍽️ Öğün eklendi');
-    }
-
-    function deleteMeal(id) {
-      const day = getDayData(currentDate);
-      day.meals = day.meals.filter(m => m.id !== id);
-      saveState();
-      render();
-      showToast('Öğün silindi');
-    }
-
-    function saveSettings() {
-      state.goals = {
-        calories: Number(document.getElementById('setCal').value) || 2000,
-        water: Number(document.getElementById('setWater').value) || 2500,
-        protein: Number(document.getElementById('setP').value) || 120,
-        carbs: Number(document.getElementById('setC').value) || 200,
-        fat: Number(document.getElementById('setF').value) || 65,
-      };
-      saveState();
-      render();
-      showToast('✅ Hedefler güncellendi');
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `diyetim-yedek-${getTodayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importData(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed.goals && parsed.days) {
-            state = { ...state, ...parsed };
-            saveState();
-            render();
-            showToast('✅ Yedek yüklendi');
-          }
-        } catch {
-          showToast('❌ Geçersiz yedek dosyası');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function showTab(name, btn) {
-      document.querySelectorAll('.tab-page').forEach(el => el.classList.remove('active'));
-      document.getElementById(`tab-${name}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (name === 'settings') openSettingsSub('main');
-    }
-
-    function handleUrlActions() {
-      const params = new URLSearchParams(window.location.search);
-      const su = Number(params.get('su'));
-      const ekle = params.get('ekle');
-      if (su > 0) {
-        currentDate = getTodayStr();
-        addWater(su);
-        window.history.replaceState({}, '', window.location.pathname);
-      } else if (ekle === '1') {
-        currentDate = getTodayStr();
-        openMealModal();
-        window.history.replaceState({}, '', window.location.pathname);
-      }
-    }
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    initGlass();
-    initIcon();
-    applyBg();
-    render();
-    handleUrlActions();
-  </script>
+  <!-- AI DİYET KOÇU -->
+  <div id="coachModal" class="modal-backdrop" onclick="if(event.target===this) closeCoachModal()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span>🤖 AI Diyet Koçu</span>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeCoachModal()">Kapat</button>
+      </div>
+      <div id="coachContent" style="font-size:14px; line-height:1.55; white-space:pre-line;"></div>
+    </div>
+  </div>
+
+  <!-- FOTOĞRAF BÜYÜTME -->
+  <div id="photoLightbox" class="modal-backdrop" style="align-items:center;" onclick="this.classList.remove('open')">
+    <div class="modal-sheet" style="border-radius:24px; max-width:400px; margin:16px; text-align:center;" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" style="width:100%; border-radius:16px; max-height:60vh; object-fit:contain;" />
+      <div id="lightboxCaption" style="margin-top:10px; font-weight:700; font-size:15px;"></div>
+      <button class="btn btn-light" style="margin-top:12px; width:100%;" onclick="document.getElementById('photoLightbox').classList.remove('open')">Kapat</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
