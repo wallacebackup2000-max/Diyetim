@@ -3,29 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Diyetim" />
   <meta name="theme-color" content="#10b981" />
-
   <link rel="manifest" href="manifest.json" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
-
   <title>Diyetim</title>
 </head>
 <body>
-
   <div id="bgLayer"></div>
   <div id="bgOverlay"></div>
-
   <div id="toast" class="toast"></div>
   <div id="aiLoading" class="loading-overlay">
     <div style="font-size:36px;">🤖🍽️</div>
     <div id="aiLoadingTitle">Fotoğraf analiz ediliyor...</div>
-    <small id="aiLoadingSub" style="opacity:0.8; font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
+    <small id="aiLoadingSub" style="opacity:0.8;font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
   </div>
 
   <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handleMealPhoto(event)" />
@@ -46,9 +41,9 @@
     <section id="tab-today" class="tab-page active">
       <div class="card">
         <div class="card-title">
-          <span>Günlük Kalori</span>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="remainingCalText" style="color: var(--muted); font-weight:600; font-size:12px;"></span>
+          <span>Net Kalori</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="remainingCalText" style="color:var(--muted);font-weight:600;font-size:12px;"></span>
             <button class="btn btn-ai btn-sm" onclick="openAiCoach()">🤖 Koç</button>
           </div>
         </div>
@@ -56,9 +51,8 @@
           <strong id="caloriesVal">0</strong>
           <span id="caloriesGoalText">/ 2000 kcal</span>
         </div>
-        <div class="progress-bg">
-          <div id="calProgressBar" class="progress-fill"></div>
-        </div>
+        <div class="progress-bg"><div id="calProgressBar" class="progress-fill"></div></div>
+        <div id="netStripText" class="net-strip"></div>
         <div class="macros">
           <div class="macro-box"><small>Protein</small><strong id="proteinText">0 / 120g</strong></div>
           <div class="macro-box"><small>Karb</small><strong id="carbsText">0 / 200g</strong></div>
@@ -69,59 +63,66 @@
       <div class="quick-row">
         <div class="card">
           <div class="card-title">💧 Su</div>
-          <div style="font-size:18px; font-weight:700;" id="waterText">0 ml</div>
-          <div style="font-size:12px; color:var(--muted);" id="waterGoalText">Hedef: 2500 ml</div>
-          <div class="progress-bg" style="margin:8px 0;">
-            <div id="waterProgressBar" class="progress-fill water"></div>
-          </div>
+          <div style="font-size:18px;font-weight:700;" id="waterText">0 ml</div>
+          <div style="font-size:12px;color:var(--muted);" id="waterGoalText">Hedef: 2500 ml</div>
+          <div class="progress-bg" style="margin:8px 0;"><div id="waterProgressBar" class="progress-fill water"></div></div>
           <div class="btn-row">
             <button class="btn btn-light" onclick="addWater(-250)">-</button>
             <button class="btn btn-blue" onclick="addWater(250)">+250</button>
             <button class="btn btn-blue" onclick="addWater(500)">+500</button>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">⚖️ Kilo</div>
           <input type="number" step="0.1" id="weightInput" placeholder="Örn: 74.5" />
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="saveWeight()">Kaydet</button>
-          </div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="saveWeight()">Kaydet</button></div>
         </div>
       </div>
 
-      <!-- ARALIKLI ORUÇ -->
-      <div class="card" style="padding:12px 16px;">
-        <div class="fasting-bar">
-          <div style="min-width:0;">
-            <strong style="font-size:14px;">⏱️ Aralıklı Oruç</strong>
-            <div id="fastingStatusText" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-            <select id="fastPlanSelect" style="width:auto; padding:6px 8px; font-size:13px;" onchange="changeFastPlan(this.value)">
-              <option value="14">14:10</option>
-              <option value="16">16:8</option>
-              <option value="18">18:6</option>
-              <option value="20">20:4</option>
-            </select>
-            <button id="fastToggleBtn" class="btn btn-amber btn-sm" onclick="toggleFasting()">Başlat</button>
+      <!-- AKTİVİTE, SPOR & SAĞLIK -->
+      <div class="card">
+        <div class="card-title">
+          <span>🏃 Aktivite & Spor</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-health btn-sm" onclick="openHealthModal()">🍎 Sağlık</button>
+            <button class="btn btn-orange btn-sm" onclick="openActivityModal()">+ Ekle</button>
           </div>
         </div>
-        <div id="fastProgressWrap" class="progress-bg" style="display:none; margin:10px 0 0; height:8px;">
-          <div id="fastProgressBar" class="progress-fill fast"></div>
+        <div class="step-summary">
+          <span id="stepsSummaryText">👟 0 / 8.000 adım</span>
+          <span id="burnedSummaryText" style="color:#ea580c;">🔥 0 kcal yakıldı</span>
         </div>
+        <div class="progress-bg" style="height:8px;margin-bottom:8px;"><div id="stepProgressBar" class="progress-fill burn"></div></div>
+        <div id="activityList"></div>
       </div>
 
       <!-- ÖĞÜNLER -->
       <div class="card">
         <div class="card-title">
-          <span>Öğünler</span>
-          <div style="display:flex; gap:6px;">
+          <span>🍽️ Öğünler</span>
+          <div style="display:flex;gap:6px;">
             <button class="btn btn-ai btn-sm" onclick="triggerPhotoMeal()">📷 Foto</button>
-            <button class="btn btn-primary btn-sm" style="width:auto; padding:6px 12px;" onclick="openMealModal()">+ Ekle</button>
+            <button class="btn btn-primary btn-sm" style="width:auto;padding:6px 12px;" onclick="openMealModal()">+ Ekle</button>
           </div>
         </div>
         <div id="mealList"></div>
+      </div>
+
+      <!-- ARALIKLI ORUÇ (ALT KOMPAKT BAR) -->
+      <div class="card" style="padding:11px 16px;">
+        <div class="fasting-bar">
+          <div style="min-width:0;">
+            <strong style="font-size:14px;">⏱️ Aralıklı Oruç</strong>
+            <div id="fastingStatusText" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <select id="fastPlanSelect" style="width:auto;padding:5px 8px;font-size:13px;" onchange="changeFastPlan(this.value)">
+              <option value="14">14:10</option><option value="16">16:8</option><option value="18">18:6</option><option value="20">20:4</option>
+            </select>
+            <button id="fastToggleBtn" class="btn btn-amber btn-sm" onclick="toggleFasting()">Başlat</button>
+          </div>
+        </div>
+        <div id="fastProgressWrap" class="progress-bg" style="display:none;margin:8px 0 0;height:7px;"><div id="fastProgressBar" class="progress-fill fast"></div></div>
       </div>
     </section>
 
@@ -135,19 +136,14 @@
           <div class="stat-pill"><strong id="statAvgWater">0 L</strong><small>7 Gün Ort. Su</small></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-title">
-          <span>⚖️ Kilo Grafiği</span>
-          <span id="weightDiffText" style="font-size:13px; color:var(--primary-dark);"></span>
-        </div>
+        <div class="card-title"><span>⚖️ Kilo Grafiği</span><span id="weightDiffText" style="font-size:13px;color:var(--primary-dark);"></span></div>
         <div id="weightChartBox"></div>
       </div>
-
       <div class="card">
         <div class="card-title">
           <span>📅 Kayıtlar</span>
-          <div style="display:flex; gap:4px;">
+          <div style="display:flex;gap:4px;">
             <button type="button" id="histBtnList" class="chip active" style="margin:0;" onclick="setHistoryMode('list')">Liste</button>
             <button type="button" id="histBtnPhotos" class="chip" style="margin:0;" onclick="setHistoryMode('photos')">📸 Fotoğraflar</button>
           </div>
@@ -161,72 +157,31 @@
     <section id="tab-settings" class="tab-page">
       <div id="settingsMainView">
         <div class="card menu-link-card" onclick="openSettingsSub('ui')">
-          <div class="menu-link-left">
-            <div class="menu-link-icon">🎨</div>
-            <div>
-              <strong>Arayüz Ayarları</strong>
-              <small>Liquid Glass şeffaflık, arka plan, simge</small>
-            </div>
-          </div>
+          <div class="menu-link-left"><div class="menu-link-icon">🎨</div><div><strong>Arayüz Ayarları</strong><small>Liquid Glass şeffaflık, arka plan, simge</small></div></div>
           <span class="menu-chevron">›</span>
         </div>
-
         <div class="card menu-link-card" onclick="openSettingsSub('goals')">
-          <div class="menu-link-left">
-            <div class="menu-link-icon">🎯</div>
-            <div>
-              <strong>Hedefler & Kalori Hesaplayıcı</strong>
-              <small>Boy/kilo hesaplama ve günlük hedefler</small>
-            </div>
-          </div>
+          <div class="menu-link-left"><div class="menu-link-icon">🎯</div><div><strong>Hedefler & Kalori Hesaplayıcı</strong><small>Boy/kilo hesaplama, adım ve su hedefleri</small></div></div>
           <span class="menu-chevron">›</span>
         </div>
-
         <div class="card menu-link-card" onclick="openSettingsSub('pro')">
-          <div class="menu-link-left">
-            <div class="menu-link-icon">🚀</div>
-            <div>
-              <strong>AI, Bulut, Widget & Offline</strong>
-              <small>Gemini, Supabase, Kestirmeler ve Offline</small>
-            </div>
-          </div>
+          <div class="menu-link-left"><div class="menu-link-icon">🚀</div><div><strong>AI, Sağlık, Bulut & Offline</strong><small>Gemini, Apple Sağlık, Supabase ve Offline</small></div></div>
           <span class="menu-chevron">›</span>
         </div>
-
         <div class="card">
           <div class="card-title">💾 Veri Yedekleme</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Verileriniz telefonunuzda saklanır. Düzenli yedek alabilirsiniz.
-          </p>
           <div class="btn-row">
             <button class="btn btn-light" style="flex:1;" onclick="exportData()">Yedek İndir</button>
-            <label class="btn btn-light" style="flex:1; text-align:center; margin:0; cursor:pointer;">
-              Yedek Yükle
-              <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
-            </label>
+            <label class="btn btn-light" style="flex:1;text-align:center;margin:0;cursor:pointer;">Yedek Yükle<input type="file" accept=".json" style="display:none;" onchange="importData(event)" /></label>
           </div>
         </div>
       </div>
 
-      <!-- ALT MENÜ 1: ARAYÜZ -->
       <div id="settingsSubUi" style="display:none;">
-        <div class="sub-header-bar">
-          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
-            <span>‹</span><span>Ayarlar'a Dön</span>
-          </button>
-          <strong style="font-size:15px;">🎨 Arayüz Ayarları</strong>
-        </div>
-
+        <div class="sub-header-bar"><button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')"><span>‹</span><span>Ayarlar</span></button><strong style="font-size:15px;">🎨 Arayüz Ayarları</strong></div>
         <div class="card">
-          <div class="card-title">
-            <span>🫧 Liquid Glass Şeffaflık</span>
-            <span id="glassLabel" style="font-size:12px; color:var(--primary-dark);">Çok Şeffaf (%20)</span>
-          </div>
-          <div class="slider-wrap">
-            <span>Çok Şeffaf</span>
-            <input type="range" id="glassRange" min="20" max="92" value="20" oninput="applyGlass(this.value)" />
-            <span>Az Şeffaf</span>
-          </div>
+          <div class="card-title"><span>🫧 Liquid Glass Şeffaflık</span><span id="glassLabel" style="font-size:12px;color:var(--primary-dark);">Çok Şeffaf (%20)</span></div>
+          <div class="slider-wrap"><span>Çok</span><input type="range" id="glassRange" min="20" max="92" value="20" oninput="applyGlass(this.value)" /><span>Az</span></div>
           <div class="chips" id="glassPresets">
             <button type="button" class="chip active" data-val="20" onclick="applyGlass(20)">Çok Şeffaf</button>
             <button type="button" class="chip" data-val="45" onclick="applyGlass(45)">Orta</button>
@@ -234,184 +189,98 @@
             <button type="button" class="chip" data-val="88" onclick="applyGlass(88)">Az Şeffaf</button>
           </div>
         </div>
-
         <div class="card">
           <div class="card-title">🖼️ Arka Plan Resmi</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Varsayılan görsel yerine galerinizden başka bir fotoğraf seçebilirsiniz.
-          </p>
           <div class="btn-row">
             <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
             <button class="btn btn-danger" onclick="clearBg()">Varsayılana Dön</button>
           </div>
         </div>
-
         <div class="card">
-          <div class="card-title">🎨 Kısayol (Ana Ekran) Simgesi</div>
-          <div class="icon-studio-top">
-            <canvas id="iconPreviewCanvas" width="180" height="180"></canvas>
-            <div style="font-size:12px; color:var(--muted); line-height:1.4;">
-              Uygulamanın iPhone ana ekranındaki simgesini seçip tasarlayabilirsiniz.
-            </div>
-          </div>
+          <div class="card-title">🎨 Kısayol Simgesi</div>
+          <div class="icon-studio-top"><canvas id="iconPreviewCanvas" width="180" height="180"></canvas><div style="font-size:12px;color:var(--muted);">iPhone ana ekran simgenizi seçip uygulayın.</div></div>
           <div class="chips" id="iconStyleChips">
             <button type="button" class="chip active" data-style="emerald" onclick="selectIconStyle('emerald')">Zümrüt Su</button>
-            <button type="button" class="chip" data-style="dark" onclick="selectIconStyle('dark')">Koyu Titanyum</button>
-            <button type="button" class="chip" data-style="aqua" onclick="selectIconStyle('aqua')">Mavi Damla</button>
-            <button type="button" class="chip" data-style="coral" onclick="selectIconStyle('coral')">Mercan Elma</button>
+            <button type="button" class="chip" data-style="dark" onclick="selectIconStyle('dark')">Koyu</button>
+            <button type="button" class="chip" data-style="aqua" onclick="selectIconStyle('aqua')">Mavi</button>
+            <button type="button" class="chip" data-style="coral" onclick="selectIconStyle('coral')">Mercan</button>
             <button type="button" class="chip" data-style="minimal" onclick="selectIconStyle('minimal')">Minimal</button>
-            <button type="button" class="chip" data-style="custom" onclick="selectIconStyle('custom')">Özel Emoji</button>
+            <button type="button" class="chip" data-style="custom" onclick="selectIconStyle('custom')">Emoji</button>
           </div>
-          <div id="customEmojiBox" style="display:none; margin-top:10px;">
-            <label>Emoji Seç veya Yaz</label>
+          <div id="customEmojiBox" style="display:none;margin-top:10px;">
             <div class="chips" style="margin-bottom:8px;">
-              <button type="button" class="chip" onclick="setCustomEmoji('🥗')">🥗</button>
-              <button type="button" class="chip" onclick="setCustomEmoji('🥑')">🥑</button>
-              <button type="button" class="chip" onclick="setCustomEmoji('🍎')">🍎</button>
-              <button type="button" class="chip" onclick="setCustomEmoji('💧')">💧</button>
-              <button type="button" class="chip" onclick="setCustomEmoji('🔥')">🔥</button>
-              <button type="button" class="chip" onclick="setCustomEmoji('💪')">💪</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🥗')">🥗</button><button type="button" class="chip" onclick="setCustomEmoji('🥑')">🥑</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🍎')">🍎</button><button type="button" class="chip" onclick="setCustomEmoji('💧')">💧</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🔥')">🔥</button><button type="button" class="chip" onclick="setCustomEmoji('💪')">💪</button>
             </div>
             <input type="text" id="customEmojiInput" maxlength="4" value="🥗" oninput="onCustomEmojiInput(this.value)" />
-            <label>Arka Plan Rengi</label>
             <div class="color-dots" id="iconColorDots"></div>
           </div>
-          <div class="btn-row" style="margin-top:12px;">
-            <button class="btn btn-primary" style="flex:1;" onclick="applyAndSaveIcon()">Simgeyi Uygula</button>
-            <button class="btn btn-light" onclick="downloadAppIcon()">PNG İndir</button>
-          </div>
-          <p style="font-size:11px; color:var(--muted); margin:8px 0 0; line-height:1.35;">
-            Yeni simgenin ana ekrana gelmesi için "Simgeyi Uygula" dedikten sonra Safari'den <strong>Ana Ekrana Ekle</strong> yapın.
-          </p>
+          <div class="btn-row" style="margin-top:12px;"><button class="btn btn-primary" style="flex:1;" onclick="applyAndSaveIcon()">Simgeyi Uygula</button><button class="btn btn-light" onclick="downloadAppIcon()">PNG İndir</button></div>
         </div>
       </div>
 
-      <!-- ALT MENÜ 2: HEDEFLER & HESAPLAYICI -->
       <div id="settingsSubGoals" style="display:none;">
-        <div class="sub-header-bar">
-          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
-            <span>‹</span><span>Ayarlar'a Dön</span>
-          </button>
-          <strong style="font-size:15px;">🎯 Hedefler & Hesaplayıcı</strong>
-        </div>
-
+        <div class="sub-header-bar"><button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')"><span>‹</span><span>Ayarlar</span></button><strong style="font-size:15px;">🎯 Hedefler & Hesaplayıcı</strong></div>
         <div class="card">
           <div class="card-title">🧮 Akıllı Kalori & Su Hesaplayıcı</div>
-          <div class="grid-2">
-            <div>
-              <label>Cinsiyet</label>
-              <select id="calcSex"><option value="m">Erkek</option><option value="f">Kadın</option></select>
-            </div>
-            <div><label>Yaş</label><input type="number" id="calcAge" placeholder="30" /></div>
-          </div>
-          <div class="grid-2">
-            <div><label>Boy (cm)</label><input type="number" id="calcHeight" placeholder="175" /></div>
-            <div><label>Kilo (kg)</label><input type="number" step="0.1" id="calcWeight" placeholder="75" /></div>
-          </div>
-          <label>Aktivite Düzeyi</label>
-          <select id="calcActivity">
-            <option value="1.2">Masa Başı / Az Hareket</option>
-            <option value="1.375">Hafif Aktif (Haftada 1-3 gün)</option>
-            <option value="1.55" selected>Orta Aktif (Haftada 3-5 gün)</option>
-            <option value="1.725">Çok Aktif (Haftada 6-7 gün)</option>
-          </select>
-          <label>Amacınız</label>
-          <select id="calcGoalMode">
-            <option value="-450">Kilo Vermek</option>
-            <option value="0">Kilo Korumak</option>
-            <option value="300">Kas / Kilo Almak</option>
-          </select>
+          <div class="grid-2"><div><label>Cinsiyet</label><select id="calcSex"><option value="m">Erkek</option><option value="f">Kadın</option></select></div><div><label>Yaş</label><input type="number" id="calcAge" placeholder="30" /></div></div>
+          <div class="grid-2"><div><label>Boy (cm)</label><input type="number" id="calcHeight" placeholder="175" /></div><div><label>Kilo (kg)</label><input type="number" step="0.1" id="calcWeight" placeholder="75" /></div></div>
+          <label>Aktivite</label>
+          <select id="calcActivity"><option value="1.2">Az Hareketli</option><option value="1.375">Hafif Aktif</option><option value="1.55" selected>Orta Aktif</option><option value="1.725">Çok Aktif</option></select>
+          <label>Amaç</label>
+          <select id="calcGoalMode"><option value="-450">Kilo Vermek</option><option value="0">Kilo Korumak</option><option value="300">Kas / Kilo Almak</option></select>
           <button class="btn btn-primary" style="margin-top:12px;" onclick="calculateSmartGoals()">Hesapla ve Uygula</button>
         </div>
-
         <div class="card">
-          <div class="card-title">✏️ Günlük Hedefleri Düzenle</div>
-          <label>Kalori Hedefi (kcal)</label>
-          <input type="number" id="setCal" />
-          <label>Su Hedefi (ml)</label>
-          <input type="number" id="setWater" />
-          <div class="grid-3">
-            <div><label>Protein (g)</label><input type="number" id="setP" /></div>
-            <div><label>Karb (g)</label><input type="number" id="setC" /></div>
-            <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
-          </div>
+          <div class="card-title">✏️ Günlük Hedefler</div>
+          <div class="grid-2"><div><label>Kalori (kcal)</label><input type="number" id="setCal" /></div><div><label>Adım Hedefi</label><input type="number" id="setSteps" /></div></div>
+          <label>Su Hedefi (ml)</label><input type="number" id="setWater" />
+          <div class="grid-3"><div><label>Protein (g)</label><input type="number" id="setP" /></div><div><label>Karb (g)</label><input type="number" id="setC" /></div><div><label>Yağ (g)</label><input type="number" id="setF" /></div></div>
           <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
         </div>
       </div>
 
-      <!-- ALT MENÜ 3: AI, BULUT, WIDGET & OFFLINE -->
       <div id="settingsSubPro" style="display:none;">
-        <div class="sub-header-bar">
-          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
-            <span>‹</span><span>Ayarlar'a Dön</span>
-          </button>
-          <strong style="font-size:15px;">🚀 AI, Bulut & Otomasyon</strong>
-        </div>
-
+        <div class="sub-header-bar"><button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')"><span>‹</span><span>Ayarlar</span></button><strong style="font-size:15px;">🚀 AI, Sağlık & Bulut</strong></div>
         <div class="card">
           <div class="card-title">📷 Gemini AI Anahtarı</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Fotoğraftan kalori, paket etiketi okuma ve AI Koç için gerekir. Ücretsiz anahtar: <strong>aistudio.google.com/apikey</strong>
-          </p>
-          <label>API Anahtarı</label>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">Ücretsiz anahtar: <strong>aistudio.google.com/apikey</strong></p>
           <input type="password" id="apiKeyInput" placeholder="AIza..." />
-          <button class="btn btn-ai" style="width:100%; margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
+          <button class="btn btn-ai" style="width:100%;margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
         </div>
-
         <div class="card">
-          <div class="card-title">☁️ Bulut Senkronizasyonu (Supabase)</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Ücretsiz Supabase hesabınızı bağlayarak verilerinizi bulutta saklayabilir ve canlı widget kurabilirsiniz.
-          </p>
-          <label>Supabase Project URL</label>
-          <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" />
-          <label>Supabase Anon Key</label>
-          <input type="password" id="sbKey" placeholder="eyJ..." />
-          <label>Senkronizasyon Kodu</label>
-          <input type="text" id="sbSyncId" placeholder="Örn: diyetim-ahmet" />
+          <div class="card-title">🍎 Apple Sağlık Eşleştirme</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">iPhone Kestirmeler köprüsü ile adımlarınızı çekin ve kalori/suyu Sağlık'a yazın.</p>
+          <button class="btn btn-health" style="width:100%;" onclick="openHealthModal()">🍎 Apple Sağlık Ayarlarını Aç</button>
+        </div>
+        <div class="card">
+          <div class="card-title">☁️ Bulut (Supabase) & Widget</div>
+          <label>Project URL</label><input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" />
+          <label>Anon Key</label><input type="password" id="sbKey" placeholder="eyJ..." />
+          <label>Senkron Kodu</label><input type="text" id="sbSyncId" placeholder="diyetim-kisisel" />
           <div class="btn-row">
             <button class="btn btn-light" style="flex:1;" onclick="saveCloudConfig()">Kaydet</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="cloudPush()">Buluta Yükle</button>
-            <button class="btn btn-blue" style="flex:1;" onclick="cloudPull()">Buluttan Çek</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="cloudPush()">Yükle</button>
+            <button class="btn btn-blue" style="flex:1;" onclick="cloudPull()">Çek</button>
           </div>
           <details>
-            <summary>Supabase Kurulum & Canlı Scriptable Widget Kodu</summary>
-            <p style="font-size:11px; color:var(--muted); margin:6px 0;">
-              1. <strong>supabase.com</strong>'da ücretsiz proje açıp SQL Editor'e şunu yapıştırın:
-            </p>
-            <pre class="mini-code">create table if not exists diyetim_sync (
-  sync_id text primary key,
-  payload jsonb not null,
-  updated_at timestamptz default now()
-);
+            <summary>Supabase SQL & Scriptable Widget Kodu</summary>
+            <pre class="mini-code">create table if not exists diyetim_sync (sync_id text primary key, payload jsonb not null, updated_at timestamptz default now());
 alter table diyetim_sync enable row level security;
 create policy "open_sync" on diyetim_sync for all using (true) with check (true);</pre>
-            <p style="font-size:11px; color:var(--muted); margin:6px 0;">
-              2. iPhone'a ücretsiz <strong>Scriptable</strong> uygulamasını indirip widget kodunu kopyalayın:
-            </p>
-            <button class="btn btn-ai btn-sm" style="width:100%;" onclick="copyScriptableCode()">📋 Scriptable Canlı Widget Kodunu Kopyala</button>
+            <button class="btn btn-ai btn-sm" style="width:100%;" onclick="copyScriptableCode()">📋 Scriptable Widget Kodunu Kopyala</button>
           </details>
         </div>
-
         <div class="card">
-          <div class="card-title">🔔 Kestirmeler Widget & Hatırlatıcı</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            iPhone <strong>Kestirmeler</strong> uygulamasında "URL Aç" diyerek ana ekrana tek dokunuşluk butonlar koyabilir, Otomasyon sekmesinden saatlik su hatırlatıcı bildirimleri kurabilirsiniz.
-          </p>
+          <div class="card-title">🔔 Kestirmeler & 📲 Offline</div>
           <div class="btn-row">
-            <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyActionUrl('su=250', '💧 +250 ml Su linki kopyalandı')">💧 Su (+250ml) Linki</button>
-            <button class="btn btn-light btn-sm" style="flex:1;" onclick="copyActionUrl('ekle=1', '🍽️ Hızlı Öğün linki kopyalandı')">🍽️ Öğün Linki</button>
+            <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyActionUrl('su=250','💧 Su linki kopyalandı')">💧 +250ml Link</button>
+            <button class="btn btn-light btn-sm" style="flex:1;" onclick="copyActionUrl('ekle=1','🍽️ Öğün linki kopyalandı')">🍽️ Öğün Link</button>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">📲 Offline (İnternetsiz) Çalışma</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Uygulamanın uçak modunda bile açılması için bu 2 dosyayı indirip GitHub'daki <code>diyetim</code> klasörüne yükleyin:
-          </p>
           <div class="btn-row">
-            <button class="btn btn-light" style="flex:1;" onclick="downloadManifestFile()">manifest.json İndir</button>
-            <button class="btn btn-light" style="flex:1;" onclick="downloadSwFile()">sw.js İndir</button>
+            <button class="btn btn-light btn-sm" style="flex:1;" onclick="downloadManifestFile()">manifest.json İndir</button>
+            <button class="btn btn-light btn-sm" style="flex:1;" onclick="downloadSwFile()">sw.js İndir</button>
           </div>
         </div>
       </div>
@@ -419,106 +288,92 @@ create policy "open_sync" on diyetim_sync for all using (true) with check (true)
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="showTab('today', this)">
-      <span class="ico">🍽️</span><span>Bugün</span>
-    </button>
-    <button class="nav-btn" onclick="showTab('history', this)">
-      <span class="ico">📅</span><span>Geçmiş</span>
-    </button>
-    <button class="nav-btn" onclick="showTab('settings', this)">
-      <span class="ico">⚙️</span><span>Ayarlar</span>
-    </button>
+    <button class="nav-btn active" onclick="showTab('today', this)"><span class="ico">🍽️</span><span>Bugün</span></button>
+    <button class="nav-btn" onclick="showTab('history', this)"><span class="ico">📅</span><span>Geçmiş</span></button>
+    <button class="nav-btn" onclick="showTab('settings', this)"><span class="ico">⚙️</span><span>Ayarlar</span></button>
   </nav>
 
-  <!-- ÖĞÜN EKLEME MODALI -->
+  <!-- ÖĞÜN MODALI -->
   <div id="mealModal" class="modal-backdrop" onclick="if(event.target===this) closeMealModal()">
     <div class="modal-sheet">
-      <div class="card-title">
-        <span>Öğün Ekle</span>
-        <button type="button" class="btn btn-light btn-sm" onclick="closeMealModal()">Kapat</button>
-      </div>
+      <div class="card-title"><span>Öğün Ekle</span><button type="button" class="btn btn-light btn-sm" onclick="closeMealModal()">Kapat</button></div>
       <div class="quick-strip">
         <button type="button" class="btn btn-ai btn-sm" onclick="triggerPhotoMeal()">📷 Foto</button>
         <button type="button" class="btn btn-light btn-sm" onclick="toggleBarcodePanel()">📦 Barkod</button>
         <button type="button" class="btn btn-light btn-sm" onclick="copyYesterdayMeals()">📋 Dünü Kopyala</button>
       </div>
       <div id="barcodePanel" class="panel-box">
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Barkod numarasını yazın veya paket arkası besin tablosunu çekin:
-        </div>
-        <div style="display:flex; gap:6px;">
-          <input type="number" id="barcodeInput" placeholder="Örn: 869050401..." style="flex:1;" />
-          <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="lookupBarcode()">Ara</button>
-        </div>
-        <button type="button" class="btn btn-ai btn-sm" style="width:100%; margin-top:8px;" onclick="triggerBarcodePhoto()">📷 Barkod / Besin Etiketi Çek</button>
+        <div style="display:flex;gap:6px;"><input type="number" id="barcodeInput" placeholder="Barkod no (869...)" style="flex:1;" /><button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="lookupBarcode()">Ara</button></div>
+        <button type="button" class="btn btn-ai btn-sm" style="width:100%;margin-top:8px;" onclick="triggerBarcodePhoto()">📷 Barkod / Besin Etiketi Çek</button>
       </div>
-      <div id="aiPreviewBox" class="ai-box">
-        <img id="aiPreviewImg" src="" alt="" />
-        <div>
-          <strong style="font-size:13px; color:#065f46;">🤖 AI / Ürün Bilgisi</strong>
-          <small id="aiNoteText"></small>
-        </div>
-      </div>
-      <label>Hazır Listeden Ara (isteğe bağlı)</label>
-      <input type="text" id="foodSearch" placeholder="Örn: yumurta, tavuk, pilav..." oninput="searchFoods()" />
+      <div id="aiPreviewBox" class="ai-box"><img id="aiPreviewImg" src="" alt="" /><div><strong style="font-size:13px;color:#065f46;">🤖 AI / Ürün Bilgisi</strong><small id="aiNoteText"></small></div></div>
+      <label>Listeden Ara</label><input type="text" id="foodSearch" placeholder="Örn: yumurta, tavuk, pilav..." oninput="searchFoods()" />
       <div id="searchResults" class="search-results"></div>
-      <div id="favSection" style="display:none; margin-top:10px;">
-        <small style="color:var(--muted); font-weight:600;">⭐ Favorilerim:</small>
-        <div id="favChips" class="chips"></div>
-      </div>
-      <div id="portionRow" style="display:none; margin-top:10px;">
-        <small style="color:var(--muted); font-weight:600;">Porsiyon Seç:</small>
-        <div class="chips">
-          <button type="button" class="chip" onclick="applyMultiplier(0.5, this)">0.5x</button>
-          <button type="button" class="chip active" onclick="applyMultiplier(1, this)">1x</button>
-          <button type="button" class="chip" onclick="applyMultiplier(1.5, this)">1.5x</button>
-          <button type="button" class="chip" onclick="applyMultiplier(2, this)">2x</button>
-        </div>
-      </div>
-      <label>Öğün Türü</label>
-      <select id="mealType">
-        <option value="Kahvaltı">Kahvaltı</option>
-        <option value="Öğle">Öğle Yemeği</option>
-        <option value="Akşam">Akşam Yemeği</option>
-        <option value="Ara Öğün">Ara Öğün</option>
-      </select>
-      <label>Yemek Adı</label>
-      <input type="text" id="mealName" placeholder="Örn: 2 Haşlanmış Yumurta" />
-      <label>Kalori (kcal)</label>
-      <input type="number" id="mealCal" placeholder="Örn: 155" />
-      <div class="grid-3">
-        <div><label>Protein (g)</label><input type="number" id="mealP" placeholder="0" /></div>
-        <div><label>Karb (g)</label><input type="number" id="mealC" placeholder="0" /></div>
-        <div><label>Yağ (g)</label><input type="number" id="mealF" placeholder="0" /></div>
-      </div>
-      <label class="check-row">
-        <input type="checkbox" id="saveFavCheck" />
-        <span>Bunu favorilerime kaydet</span>
-      </label>
+      <div id="favSection" style="display:none;margin-top:10px;"><small style="color:var(--muted);font-weight:600;">⭐ Favorilerim:</small><div id="favChips" class="chips"></div></div>
+      <div id="portionRow" style="display:none;margin-top:10px;"><small style="color:var(--muted);font-weight:600;">Porsiyon:</small><div class="chips"><button type="button" class="chip" onclick="applyMultiplier(0.5,this)">0.5x</button><button type="button" class="chip active" onclick="applyMultiplier(1,this)">1x</button><button type="button" class="chip" onclick="applyMultiplier(1.5,this)">1.5x</button><button type="button" class="chip" onclick="applyMultiplier(2,this)">2x</button></div></div>
+      <label>Öğün</label><select id="mealType"><option value="Kahvaltı">Kahvaltı</option><option value="Öğle">Öğle Yemeği</option><option value="Akşam">Akşam Yemeği</option><option value="Ara Öğün">Ara Öğün</option></select>
+      <label>Yemek Adı</label><input type="text" id="mealName" placeholder="Örn: 2 Haşlanmış Yumurta" />
+      <label>Kalori (kcal)</label><input type="number" id="mealCal" placeholder="155" />
+      <div class="grid-3"><div><label>Protein</label><input type="number" id="mealP" placeholder="0" /></div><div><label>Karb</label><input type="number" id="mealC" placeholder="0" /></div><div><label>Yağ</label><input type="number" id="mealF" placeholder="0" /></div></div>
+      <label class="check-row"><input type="checkbox" id="saveFavCheck" /><span>Favorilere kaydet</span></label>
       <button class="btn btn-primary" style="margin-top:14px;" onclick="addMeal()">Ekle</button>
     </div>
   </div>
 
-  <!-- AI DİYET KOÇU -->
-  <div id="coachModal" class="modal-backdrop" onclick="if(event.target===this) closeCoachModal()">
+  <!-- AKTİVİTE & ADIM MODALI -->
+  <div id="activityModal" class="modal-backdrop" onclick="if(event.target===this) closeActivityModal()">
     <div class="modal-sheet">
-      <div class="card-title">
-        <span>🤖 AI Diyet Koçu</span>
-        <button type="button" class="btn btn-light btn-sm" onclick="closeCoachModal()">Kapat</button>
+      <div class="card-title"><span>🏃 Aktivite / Adım Ekle</span><button type="button" class="btn btn-light btn-sm" onclick="closeActivityModal()">Kapat</button></div>
+      <div class="panel-box show">
+        <label style="margin-top:0;">👟 Günlük Adım Sayısı</label>
+        <div style="display:flex;gap:6px;"><input type="number" id="actStepsInput" placeholder="Örn: 8500" style="flex:1;" /><button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="saveStepsFromModal()">Kaydet</button></div>
       </div>
-      <div id="coachContent" style="font-size:14px; line-height:1.55; white-space:pre-line;"></div>
+      <label>Spor / Aktivite Seç</label>
+      <select id="actSelect" onchange="updateCalcActivityCal()"></select>
+      <label>Veya Özel Ad Yaz (isteğe bağlı)</label>
+      <input type="text" id="actCustomName" placeholder="Örn: Sabah Yürüyüşü" />
+      <div class="grid-2">
+        <div><label>Süre (dk)</label><input type="number" id="actMinutes" value="30" oninput="updateCalcActivityCal()" /></div>
+        <div><label>Yakılan (kcal)</label><input type="number" id="actCalories" placeholder="150" /></div>
+      </div>
+      <div class="chips"><button type="button" class="chip" onclick="setActivityMins(15)">15 dk</button><button type="button" class="chip" onclick="setActivityMins(30)">30 dk</button><button type="button" class="chip" onclick="setActivityMins(45)">45 dk</button><button type="button" class="chip" onclick="setActivityMins(60)">60 dk</button></div>
+      <button class="btn btn-orange" style="width:100%;margin-top:14px;" onclick="addActivity()">Aktiviteyi Ekle</button>
     </div>
   </div>
 
-  <!-- FOTOĞRAF BÜYÜTME -->
+  <!-- APPLE SAĞLIK EŞLEŞTİRME MODALI -->
+  <div id="healthModal" class="modal-backdrop" onclick="if(event.target===this) closeHealthModal()">
+    <div class="modal-sheet">
+      <div class="card-title"><span>🍎 Apple Sağlık Eşleştirme</span><button type="button" class="btn btn-light btn-sm" onclick="closeHealthModal()">Kapat</button></div>
+      <div id="healthSummaryBox" class="health-box"></div>
+
+      <div class="health-box">
+        <strong style="font-size:13px;">1️⃣ Apple Sağlık → Diyetim (Adım & Aktif Kalori Çek)</strong>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0;">Kestirmeler uygulamasında <strong>Sağlık Örneğini Bul</strong> (Bugünkü Adım + Aktif Enerji) ekleyip şu linki açtırın:</p>
+        <button type="button" class="btn btn-light btn-sm" style="width:100%;" onclick="copyHealthPullUrl()">📋 Sağlık Aktarım Link Şablonunu Kopyala</button>
+      </div>
+
+      <div class="health-box">
+        <strong style="font-size:13px;">2️⃣ Diyetim → Apple Sağlık (Kalori, Su & Kilo Yaz)</strong>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0;">Kestirmeler'de adı <code>DiyetimSaglikYaz</code> olan bir kestirme oluşturup <em>"Metni Böl (|)"</em> ile sırayla Kalori, Su ve Kiloyu Sağlık'a kaydedin:</p>
+        <button type="button" class="btn btn-health btn-sm" style="width:100%;" onclick="syncToAppleHealthShortcut()">🍎 Bugünkü Veriyi Apple Sağlık'a Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI KOÇ & FOTOĞRAF MODALLARI -->
+  <div id="coachModal" class="modal-backdrop" onclick="if(event.target===this) closeCoachModal()">
+    <div class="modal-sheet"><div class="card-title"><span>🤖 AI Diyet Koçu</span><button type="button" class="btn btn-light btn-sm" onclick="closeCoachModal()">Kapat</button></div><div id="coachContent" style="font-size:14px;line-height:1.55;white-space:pre-line;"></div></div>
+  </div>
   <div id="photoLightbox" class="modal-backdrop" style="align-items:center;" onclick="this.classList.remove('open')">
-    <div class="modal-sheet" style="border-radius:24px; max-width:400px; margin:16px; text-align:center;" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="" style="width:100%; border-radius:16px; max-height:60vh; object-fit:contain;" />
-      <div id="lightboxCaption" style="margin-top:10px; font-weight:700; font-size:15px;"></div>
-      <button class="btn btn-light" style="margin-top:12px; width:100%;" onclick="document.getElementById('photoLightbox').classList.remove('open')">Kapat</button>
+    <div class="modal-sheet" style="border-radius:24px;max-width:400px;margin:16px;text-align:center;" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" style="width:100%;border-radius:16px;max-height:60vh;object-fit:contain;" />
+      <div id="lightboxCaption" style="margin-top:10px;font-weight:700;font-size:15px;"></div>
+      <button class="btn btn-light" style="margin-top:12px;width:100%;" onclick="document.getElementById('photoLightbox').classList.remove('open')">Kapat</button>
     </div>
   </div>
 
   <script src="app.js"></script>
+  <script src="features.js"></script>
 </body>
 </html>
