@@ -37,9 +37,33 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: transparent;
       color: var(--text);
       overscroll-behavior-y: contain;
+    }
+
+    /* Sabit Arka Plan Katmanı (iOS Safari uyumlu) */
+    #bgLayer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #bgOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: transparent;
+      transition: background 0.25s ease;
+    }
+
+    body.has-bg #bgOverlay {
+      background: rgba(0, 0, 0, 0.18);
     }
 
     header {
@@ -52,6 +76,12 @@
       position: sticky;
       top: 0;
       z-index: 20;
+    }
+
+    body.has-bg header {
+      background: rgba(16, 185, 129, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     header h1 { margin: 0; font-size: 20px; font-weight: 700; }
@@ -90,7 +120,14 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    body.has-bg .card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
     }
 
     .card-title {
@@ -115,7 +152,7 @@
 
     .progress-bg {
       height: 10px;
-      background: #e5e7eb;
+      background: rgba(229, 231, 235, 0.9);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 12px;
@@ -167,6 +204,7 @@
     .btn-ai { background: #111827; color: white; }
     .btn-blue { background: var(--blue); color: white; flex: 1; }
     .btn-light { background: #f3f4f6; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
 
     .meal-item {
       display: flex;
@@ -213,9 +251,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(229,231,235,0.8);
       display: flex;
       justify-content: space-around;
       padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
@@ -324,7 +363,6 @@
     }
     .check-row input { width: 18px; height: 18px; }
 
-    /* AI Foto Önizleme & Yükleniyor */
     .ai-box {
       display: none;
       align-items: center;
@@ -389,6 +427,9 @@
 </head>
 <body>
 
+  <div id="bgLayer"></div>
+  <div id="bgOverlay"></div>
+
   <div id="toast" class="toast"></div>
   <div id="aiLoading" class="loading-overlay">
     <div style="font-size:36px;">🤖🍽️</div>
@@ -396,8 +437,9 @@
     <small style="opacity:0.8; font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
   </div>
 
-  <!-- Gizli Fotoğraf Seçici / Kamera -->
+  <!-- Gizli Fotoğraf Seçiciler -->
   <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handleMealPhoto(event)" />
+  <input type="file" id="bgFileInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
 
   <header>
     <h1>Diyetim</h1>
@@ -484,6 +526,17 @@
 
     <!-- AYARLAR -->
     <section id="tab-settings" class="tab-page">
+      <div class="card">
+        <div class="card-title">🖼️ Arka Plan Resmi</div>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">
+          Telefonunuzun galerisinden dilediğiniz bir fotoğrafı arka plan yapabilirsiniz.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
+          <button class="btn btn-danger" onclick="clearBg()">Kaldır</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">📷 Fotoğraftan Kalori (Gemini AI)</div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
@@ -606,6 +659,7 @@
   <script>
     const STORAGE_KEY = 'diyetim_v1';
     const API_KEY_STORAGE = 'diyetim_gemini_key';
+    const BG_STORAGE = 'diyetim_bg_img';
 
     const FOOD_DB = [
       { name: "Haşlanmış Yumurta (1 adet)", cal: 78, p: 6, c: 1, f: 5 },
@@ -668,6 +722,39 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    /* --- ARKA PLAN RESMİ --- */
+    function applyBg() {
+      const bg = localStorage.getItem(BG_STORAGE);
+      const layer = document.getElementById('bgLayer');
+      if (bg) {
+        layer.style.backgroundImage = `url(${bg})`;
+        document.body.classList.add('has-bg');
+      } else {
+        layer.style.backgroundImage = 'none';
+        document.body.classList.remove('has-bg');
+      }
+    }
+
+    async function handleBgUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const { dataUrl } = await compressImageToBase64(file, 1200);
+        localStorage.setItem(BG_STORAGE, dataUrl);
+        applyBg();
+        showToast('🖼️ Arka plan güncellendi');
+      } catch (err) {
+        showToast('❌ Resim yüklenemedi');
+      }
+      e.target.value = '';
+    }
+
+    function clearBg() {
+      localStorage.removeItem(BG_STORAGE);
+      applyBg();
+      showToast('Arka plan kaldırıldı');
     }
 
     function getApiKey() {
@@ -913,7 +1000,6 @@
       document.getElementById('mealModal').classList.remove('open');
     }
 
-    /* --- FOTOĞRAFTAN KALORİ ANALİZİ --- */
     function triggerPhotoMeal() {
       if (!getApiKey()) {
         closeMealModal();
@@ -943,7 +1029,7 @@
           ctx.drawImage(img, 0, 0, w, h);
           URL.revokeObjectURL(url);
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
           const base64 = dataUrl.split(',')[1];
           resolve({ base64, dataUrl });
         };
@@ -1212,6 +1298,7 @@ Eğer fotoğrafta yiyecek yoksa name için "Yiyecek tespit edilemedi", sayılar 
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    applyBg();
     render();
     handleUrlActions();
   </script>
