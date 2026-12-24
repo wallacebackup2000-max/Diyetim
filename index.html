@@ -20,11 +20,23 @@
       --primary: #10b981;
       --primary-dark: #047857;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #334155;
       --danger: #ef4444;
       --blue: #0ea5e9;
       --border: rgba(255, 255, 255, 0.58);
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.52));
+
+      /* Varsayılan: En Şeffaf Liquid Glass (%20) */
+      --card-top: rgba(255, 255, 255, 0.34);
+      --card-bot: rgba(255, 255, 255, 0.14);
+      --dock-top: rgba(255, 255, 255, 0.28);
+      --dock-bot: rgba(255, 255, 255, 0.12);
+      --header-c1: rgba(16, 185, 129, 0.28);
+      --header-c2: rgba(14, 165, 233, 0.22);
+      --modal-top: rgba(255, 255, 255, 0.58);
+      --modal-bot: rgba(255, 255, 255, 0.42);
+      --input-bg: rgba(255, 255, 255, 0.36);
+      --blur-amt: 14px;
+
       --glass-shadow:
         0 8px 28px rgba(15, 23, 42, 0.10),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
@@ -46,7 +58,6 @@
       overscroll-behavior-y: contain;
     }
 
-    /* Doğrudan Gömülü Arka Plan Görseli (+ bg.jpg varsa öncelikli) */
     #bgLayer {
       position: fixed;
       inset: 0;
@@ -54,7 +65,7 @@
       background-color: #0d9488;
       background-image:
         url('./bg.jpg'),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='45%25' stop-color='%230d9488'/%3E%3Cstop offset='80%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='0.75' cy='0.2' r='0.5'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.75'/%3E%3Cstop offset='40%25' stop-color='%23a7f3d0' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ee7b7' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23047857' stop-opacity='0.75'/%3E%3C/linearGradient%3E%3ClinearGradient id='w2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.4'/%3E%3Cstop offset='100%25' stop-color='%230369a1' stop-opacity='0.7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g1)'/%3E%3Crect width='900' height='1600' fill='url(%23sun)'/%3E%3Ccircle cx='180' cy='340' r='130' fill='%23ffffff' fill-opacity='0.14'/%3E%3Ccircle cx='760' cy='620' r='160' fill='%23a7f3d0' fill-opacity='0.18'/%3E%3Ccircle cx='240' cy='860' r='95' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ccircle cx='650' cy='260' r='70' fill='%23ffffff' fill-opacity='0.24'/%3E%3Cpath d='M-40 280 C90 240 200 310 250 430 C130 450 20 390 -40 280 Z' fill='%2334d399' fill-opacity='0.35'/%3E%3Cpath d='M-20 420 C110 410 190 480 210 590 C100 580 10 520 -20 420 Z' fill='%23a7f3d0' fill-opacity='0.28'/%3E%3Cpath d='M940 520 C790 500 690 570 660 690 C780 700 880 640 940 520 Z' fill='%236ee7b7' fill-opacity='0.32'/%3E%3Cpath d='M0 1060 Q230 960 480 1060 T900 1020 L900 1600 L0 1600 Z' fill='url(%23w2)'/%3E%3Cpath d='M0 1200 Q260 1120 520 1220 T900 1170 L900 1600 L0 1600 Z' fill='url(%23w1)'/%3E%3Cpath d='M0 1370 Q280 1300 560 1390 T900 1340 L900 1600 L0 1600 Z' fill='%23064e3b' fill-opacity='0.45'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='45%25' stop-color='%2314b8a6'/%3E%3Cstop offset='80%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='0.75' cy='0.2' r='0.5'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.82'/%3E%3Cstop offset='40%25' stop-color='%23a7f3d0' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a7f3d0' stop-opacity='0.5'/%3E%3Cstop offset='100%25' stop-color='%230d9488' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3ClinearGradient id='w2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%230284c7' stop-opacity='0.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g1)'/%3E%3Crect width='900' height='1600' fill='url(%23sun)'/%3E%3Ccircle cx='180' cy='340' r='130' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='760' cy='620' r='160' fill='%23a7f3d0' fill-opacity='0.22'/%3E%3Ccircle cx='240' cy='860' r='95' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='650' cy='260' r='70' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpath d='M-40 280 C90 240 200 310 250 430 C130 450 20 390 -40 280 Z' fill='%2334d399' fill-opacity='0.4'/%3E%3Cpath d='M-20 420 C110 410 190 480 210 590 C100 580 10 520 -20 420 Z' fill='%23a7f3d0' fill-opacity='0.35'/%3E%3Cpath d='M940 520 C790 500 690 570 660 690 C780 700 880 640 940 520 Z' fill='%236ee7b7' fill-opacity='0.38'/%3E%3Cpath d='M0 1060 Q230 960 480 1060 T900 1020 L900 1600 L0 1600 Z' fill='url(%23w2)'/%3E%3Cpath d='M0 1200 Q260 1120 520 1220 T900 1170 L900 1600 L0 1600 Z' fill='url(%23w1)'/%3E%3Cpath d='M0 1370 Q280 1300 560 1390 T900 1340 L900 1600 L0 1600 Z' fill='%230f766e' fill-opacity='0.35'/%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -64,19 +75,18 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.04);
       transition: background 0.25s ease;
     }
 
     body.has-bg #bgOverlay {
-      background: rgba(15, 23, 42, 0.18);
+      background: rgba(15, 23, 42, 0.14);
     }
 
-    /* Üst Menü - Sıvı Cam */
     header {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.68), rgba(14, 165, 233, 0.58));
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      background: linear-gradient(135deg, var(--header-c1), var(--header-c2));
+      backdrop-filter: blur(var(--blur-amt)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(185%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow:
         0 6px 24px rgba(15, 23, 42, 0.12),
@@ -95,7 +105,7 @@
       margin: 0;
       font-size: 20px;
       font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     }
 
     .date-nav {
@@ -132,16 +142,16 @@
     .tab-page { display: none; }
     .tab-page.active { display: block; }
 
-    /* Cam Kartlar */
     .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      background: linear-gradient(145deg, var(--card-top), var(--card-bot));
+      backdrop-filter: blur(var(--blur-amt)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(180%);
       border: 1px solid var(--border);
       box-shadow: var(--glass-shadow);
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
+      transition: background 0.15s ease;
     }
 
     .card-title {
@@ -166,7 +176,7 @@
 
     .progress-bg {
       height: 11px;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
       border-radius: 999px;
@@ -208,7 +218,6 @@
 
     .btn-row { display: flex; gap: 6px; margin-top: 10px; }
 
-    /* Su Cam Butonlar */
     .btn {
       border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 13px;
@@ -238,7 +247,7 @@
       flex: 1;
     }
     .btn-light {
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.58);
       color: var(--text);
     }
     .btn-danger {
@@ -251,7 +260,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
     }
     .meal-item:last-child { border-bottom: none; }
     .meal-info strong { display: block; font-size: 15px; }
@@ -276,18 +285,51 @@
       margin: 10px 0 4px;
     }
 
-    input, select {
+    input:not([type="range"]):not([type="checkbox"]), select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 12px;
       font-size: 16px;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--input-bg);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
       color: var(--text);
     }
 
-    /* Yüzen Sıvı Cam Alt Menü (Liquid Glass Dock) */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 10px;
+    }
+    .slider-wrap span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
     nav.bottom-nav {
       position: fixed;
       bottom: max(12px, env(safe-area-inset-bottom));
@@ -295,10 +337,10 @@
       right: 16px;
       max-width: 508px;
       margin: 0 auto;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.36));
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.74);
+      background: linear-gradient(135deg, var(--dock-top), var(--dock-bot));
+      backdrop-filter: blur(var(--blur-amt)) saturate(195%);
+      -webkit-backdrop-filter: blur(var(--blur-amt)) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
         0 12px 32px rgba(15, 23, 42, 0.16),
         inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
@@ -328,21 +370,19 @@
     .nav-btn:active { transform: scale(0.92); }
     .nav-btn span.ico { font-size: 20px; }
 
-    /* Aktif Menü Su Damlası Kapsülü */
     .nav-btn.active {
       color: var(--primary-dark);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.48));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.38));
       border-color: rgba(255, 255, 255, 0.88);
       box-shadow:
         0 4px 12px rgba(16, 185, 129, 0.18),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
     }
 
-    /* Açılır Pencere (Glass Sheet) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.38);
+      background: rgba(15, 23, 42, 0.36);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: none;
@@ -353,7 +393,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
+      background: linear-gradient(160deg, var(--modal-top), var(--modal-bot));
       backdrop-filter: blur(28px) saturate(185%);
       -webkit-backdrop-filter: blur(28px) saturate(185%);
       border-top: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -513,7 +553,6 @@
     <small style="opacity:0.8; font-weight:400;">Kalori ve makrolar hesaplanıyor</small>
   </div>
 
-  <!-- Gizli Fotoğraf Seçiciler -->
   <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handleMealPhoto(event)" />
   <input type="file" id="bgFileInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
 
@@ -527,7 +566,6 @@
   </header>
 
   <main>
-    <!-- BUGÜN -->
     <section id="tab-today" class="tab-page active">
       <div class="card">
         <div class="card-title">
@@ -584,7 +622,6 @@
       </div>
     </section>
 
-    <!-- GEÇMİŞ -->
     <section id="tab-history" class="tab-page">
       <div class="card">
         <div class="card-title">
@@ -600,8 +637,25 @@
       </div>
     </section>
 
-    <!-- AYARLAR -->
     <section id="tab-settings" class="tab-page">
+      <div class="card">
+        <div class="card-title">
+          <span>🫧 Liquid Glass Şeffaflık</span>
+          <span id="glassLabel" style="font-size:12px; color:var(--primary-dark);">Çok Şeffaf (%20)</span>
+        </div>
+        <div class="slider-wrap">
+          <span>Çok Şeffaf</span>
+          <input type="range" id="glassRange" min="20" max="92" value="20" oninput="applyGlass(this.value)" />
+          <span>Az Şeffaf</span>
+        </div>
+        <div class="chips" id="glassPresets">
+          <button type="button" class="chip active" data-val="20" onclick="applyGlass(20)">Çok Şeffaf</button>
+          <button type="button" class="chip" data-val="45" onclick="applyGlass(45)">Orta</button>
+          <button type="button" class="chip" data-val="65" onclick="applyGlass(65)">Dengeli</button>
+          <button type="button" class="chip" data-val="88" onclick="applyGlass(88)">Az Şeffaf</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">🖼️ Arka Plan Resmi</div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
@@ -616,7 +670,7 @@
       <div class="card">
         <div class="card-title">📷 Fotoğraftan Kalori (Gemini AI)</div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Anahtarınız yalnızca bu telefonda saklanır. Ücretsiz anahtarı <strong>aistudio.google.com</strong> adresinden alabilirsiniz.
+          Anahtarınız yalnızca bu telefonda saklanır. Ücretsiz anahtarı <strong>aistudio.google.com/apikey</strong> adresinden alabilirsiniz.
         </p>
         <label>Gemini API Anahtarı</label>
         <input type="password" id="apiKeyInput" placeholder="AIza..." />
@@ -665,7 +719,6 @@
     </button>
   </nav>
 
-  <!-- ÖĞÜN EKLEME MODALI -->
   <div id="mealModal" class="modal-backdrop" onclick="if(event.target===this) closeMealModal()">
     <div class="modal-sheet">
       <div class="card-title">
@@ -736,6 +789,7 @@
     const STORAGE_KEY = 'diyetim_v1';
     const API_KEY_STORAGE = 'diyetim_gemini_key';
     const BG_STORAGE = 'diyetim_bg_img';
+    const GLASS_STORAGE = 'diyetim_glass_lvl';
 
     const FOOD_DB = [
       { name: "Haşlanmış Yumurta (1 adet)", cal: 78, p: 6, c: 1, f: 5 },
@@ -798,6 +852,57 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyGlass(rawVal, save = true) {
+      const val = Math.max(20, Math.min(92, Number(rawVal) || 20));
+      const a = val / 100;
+      const root = document.documentElement.style;
+
+      const cardTop = Math.min(0.96, a + 0.14).toFixed(2);
+      const cardBot = Math.max(0.14, a - 0.12).toFixed(2);
+      const dockTop = Math.min(0.94, a + 0.08).toFixed(2);
+      const dockBot = Math.max(0.12, a - 0.18).toFixed(2);
+      const hdr1 = Math.min(0.94, Math.max(0.28, a + 0.06)).toFixed(2);
+      const hdr2 = Math.min(0.90, Math.max(0.22, a - 0.04)).toFixed(2);
+      const modTop = Math.min(0.96, Math.max(0.58, a + 0.24)).toFixed(2);
+      const modBot = Math.min(0.92, Math.max(0.42, a + 0.12)).toFixed(2);
+      const inpBg = Math.min(0.92, Math.max(0.36, a + 0.12)).toFixed(2);
+      const blur = Math.round(10 + a * 18);
+
+      root.setProperty('--card-top', `rgba(255, 255, 255, ${cardTop})`);
+      root.setProperty('--card-bot', `rgba(255, 255, 255, ${cardBot})`);
+      root.setProperty('--dock-top', `rgba(255, 255, 255, ${dockTop})`);
+      root.setProperty('--dock-bot', `rgba(255, 255, 255, ${dockBot})`);
+      root.setProperty('--header-c1', `rgba(16, 185, 129, ${hdr1})`);
+      root.setProperty('--header-c2', `rgba(14, 165, 233, ${hdr2})`);
+      root.setProperty('--modal-top', `rgba(255, 255, 255, ${modTop})`);
+      root.setProperty('--modal-bot', `rgba(255, 255, 255, ${modBot})`);
+      root.setProperty('--input-bg', `rgba(255, 255, 255, ${inpBg})`);
+      root.setProperty('--blur-amt', `${blur}px`);
+
+      const slider = document.getElementById('glassRange');
+      if (slider) slider.value = val;
+
+      const label = document.getElementById('glassLabel');
+      if (label) {
+        let txt = 'Dengeli';
+        if (val <= 34) txt = 'Çok Şeffaf';
+        else if (val <= 54) txt = 'Orta Şeffaf';
+        else if (val >= 78) txt = 'Az Şeffaf';
+        label.textContent = `${txt} (%${val})`;
+      }
+
+      document.querySelectorAll('#glassPresets .chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) === val);
+      });
+
+      if (save) localStorage.setItem(GLASS_STORAGE, String(val));
+    }
+
+    function initGlass() {
+      const saved = localStorage.getItem(GLASS_STORAGE);
+      applyGlass(saved !== null ? Number(saved) : 20, false);
     }
 
     function applyBg() {
@@ -1373,6 +1478,7 @@ Eğer fotoğrafta yiyecek yoksa name için "Yiyecek tespit edilemedi", sayılar 
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    initGlass();
     applyBg();
     render();
     handleUrlActions();
