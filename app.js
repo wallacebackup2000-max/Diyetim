@@ -41,22 +41,14 @@ const FOOD_DB = [
 ];
 
 const ACTIVITY_DB = [
-  { name: "Tempolu Yürüyüş", met: 4.3 },
-  { name: "Hafif Yürüyüş", met: 3.0 },
-  { name: "Koşu (Orta Tempo)", met: 8.3 },
-  { name: "Koşu (Hızlı)", met: 10.5 },
-  { name: "Bisiklet", met: 6.8 },
-  { name: "Fitness / Ağırlık", met: 5.0 },
-  { name: "HIIT / Kardiyo", met: 8.5 },
-  { name: "Yüzme", met: 7.0 },
-  { name: "Pilates / Yoga", met: 3.0 },
-  { name: "İp Atlama", met: 10.0 },
-  { name: "Futbol / Basketbol", met: 7.5 },
-  { name: "Merdiven Çıkma", met: 8.0 },
-  { name: "Dans / Zumba", met: 5.5 },
-  { name: "Tenis / Masa Tenisi", met: 5.5 },
-  { name: "Doğa Yürüyüşü", met: 6.0 },
-  { name: "Ev İşleri / Temizlik", met: 3.3 }
+  { name: "Tempolu Yürüyüş", met: 4.3 }, { name: "Hafif Yürüyüş", met: 3.0 },
+  { name: "Koşu (Orta Tempo)", met: 8.3 }, { name: "Koşu (Hızlı)", met: 10.5 },
+  { name: "Bisiklet", met: 6.8 }, { name: "Fitness / Ağırlık", met: 5.0 },
+  { name: "HIIT / Kardiyo", met: 8.5 }, { name: "Yüzme", met: 7.0 },
+  { name: "Pilates / Yoga", met: 3.0 }, { name: "İp Atlama", met: 10.0 },
+  { name: "Futbol / Basketbol", met: 7.5 }, { name: "Merdiven Çıkma", met: 8.0 },
+  { name: "Dans / Zumba", met: 5.5 }, { name: "Tenis / Masa Tenisi", met: 5.5 },
+  { name: "Doğa Yürüyüşü", met: 6.0 }, { name: "Ev İşleri / Temizlik", met: 3.3 }
 ];
 
 let state = loadState();
@@ -133,9 +125,7 @@ function suggestMealTypeByHour() {
 function getLatestWeightKg() {
   const d = getDayData(currentDate);
   if (d.weight) return Number(d.weight);
-  for (const k of Object.keys(state.days).sort().reverse()) {
-    if (state.days[k].weight) return Number(state.days[k].weight);
-  }
+  for (const k of Object.keys(state.days).sort().reverse()) { if (state.days[k].weight) return Number(state.days[k].weight); }
   return 70;
 }
 
@@ -226,21 +216,27 @@ function render() {
 
   let totalCal = 0, totalP = 0, totalC = 0, totalF = 0;
   day.meals.forEach(m => { totalCal += Number(m.cal || 0); totalP += Number(m.p || 0); totalC += Number(m.c || 0); totalF += Number(m.f || 0); });
-  const burned = getDayBurned(day), netCal = Math.max(0, totalCal - burned);
+  const burned = getDayBurned(day), netCal = Math.max(0, totalCal - burned), rem = g.calories - netCal;
 
   document.getElementById('caloriesVal').textContent = netCal;
-  document.getElementById('caloriesGoalText').textContent = `/ ${g.calories} kcal`;
-  const rem = g.calories - netCal;
-  document.getElementById('remainingCalText').textContent = rem >= 0 ? `${rem} kcal kaldı` : `${Math.abs(rem)} kcal aşıldı`;
-  document.getElementById('netStripText').innerHTML = `<span>🍽️ Alınan: ${totalCal}</span><span>🔥 Yakılan: ${burned}</span><span>⚖️ Net: ${netCal}</span>`;
+  document.getElementById('caloriesGoalText').textContent = `${g.calories} kcal`;
+  document.getElementById('calInVal').textContent = `${totalCal} kcal`;
+  document.getElementById('calBurnVal').textContent = `-${burned} kcal`;
+  document.getElementById('remainingCalText').textContent = rem >= 0 ? `${rem} kcal kaldı` : `${Math.abs(rem)} aşıldı`;
 
-  const calBar = document.getElementById('calProgressBar');
-  calBar.style.width = Math.min(100, Math.round((netCal / (g.calories || 1)) * 100)) + '%';
-  calBar.classList.toggle('over', netCal > g.calories);
+  const ringArc = document.getElementById('calRingArc');
+  if (ringArc) {
+    const pct = Math.min(1, Math.max(0, netCal / (g.calories || 1)));
+    ringArc.style.strokeDashoffset = (301.6 * (1 - pct)).toFixed(1);
+    ringArc.style.stroke = netCal > g.calories ? '#ef4444' : 'url(#calRingGrad)';
+  }
 
   document.getElementById('proteinText').textContent = `${totalP} / ${g.protein}g`;
   document.getElementById('carbsText').textContent = `${totalC} / ${g.carbs}g`;
   document.getElementById('fatText').textContent = `${totalF} / ${g.fat}g`;
+  document.getElementById('pBar').style.width = Math.min(100, Math.round((totalP / (g.protein || 1)) * 100)) + '%';
+  document.getElementById('cBar').style.width = Math.min(100, Math.round((totalC / (g.carbs || 1)) * 100)) + '%';
+  document.getElementById('fBar').style.width = Math.min(100, Math.round((totalF / (g.fat || 1)) * 100)) + '%';
 
   document.getElementById('waterText').textContent = `${day.water} ml`;
   document.getElementById('waterGoalText').textContent = `Hedef: ${g.water} ml`;
@@ -249,14 +245,13 @@ function render() {
 
   const steps = Number(day.steps || 0), stepGoal = Number(g.steps || 8000);
   document.getElementById('stepsSummaryText').textContent = `👟 ${steps.toLocaleString('tr-TR')} / ${stepGoal.toLocaleString('tr-TR')} adım`;
-  document.getElementById('burnedSummaryText').textContent = `🔥 ${burned} kcal yakıldı`;
+  document.getElementById('burnedSummaryText').textContent = `🔥 ${burned} kcal`;
   document.getElementById('stepProgressBar').style.width = Math.min(100, Math.round((steps / (stepGoal || 1)) * 100)) + '%';
 
   const actList = document.getElementById('activityList');
-  let actHtml = '';
-  if (day.healthBurned > 0) {
-    actHtml += `<div class="meal-item"><div class="meal-left"><div class="meal-info"><strong>🍎 Apple Sağlık Aktif Enerji</strong><small>Sağlık verisinden aktarıldı</small></div></div><div class="meal-right"><span class="act-cal">-${day.healthBurned} kcal</span></div></div>`;
-  }
+  let actHtml = day.healthBurned > 0
+    ? `<div class="meal-item"><div class="meal-left"><div class="meal-info"><strong>🍎 Apple Sağlık Aktif Enerji</strong><small>Sağlık verisinden aktarıldı</small></div></div><div class="meal-right"><span class="act-cal">-${day.healthBurned} kcal</span></div></div>`
+    : '';
   actHtml += day.activities.map(a => `<div class="meal-item"><div class="meal-left"><div class="meal-info"><strong>${escapeHtml(a.name)}</strong><small>${a.minutes} dk</small></div></div><div class="meal-right"><span class="act-cal">-${a.cal} kcal</span><button class="del-btn" onclick="deleteActivity(${a.id})">Sil</button></div></div>`).join('');
   actList.innerHTML = actHtml || `<div class="empty-text">Bugün henüz spor eklenmedi.</div>`;
 
@@ -291,8 +286,7 @@ function saveWeight() {
 }
 
 function openActivityModal() {
-  const sel = document.getElementById('actSelect');
-  sel.innerHTML = ACTIVITY_DB.map((a, i) => `<option value="${i}">${a.name}</option>`).join('');
+  document.getElementById('actSelect').innerHTML = ACTIVITY_DB.map((a, i) => `<option value="${i}">${a.name}</option>`).join('');
   document.getElementById('actMinutes').value = 30;
   document.getElementById('actStepsInput').value = getDayData(currentDate).steps || '';
   updateCalcActivityCal();
@@ -302,18 +296,15 @@ function closeActivityModal() { document.getElementById('activityModal').classLi
 function setActivityMins(m) { document.getElementById('actMinutes').value = m; updateCalcActivityCal(); }
 
 function updateCalcActivityCal() {
-  const idx = Number(document.getElementById('actSelect').value || 0);
-  const mins = Number(document.getElementById('actMinutes').value || 0);
+  const idx = Number(document.getElementById('actSelect').value || 0), mins = Number(document.getElementById('actMinutes').value || 0);
   const met = (ACTIVITY_DB[idx] || ACTIVITY_DB[0]).met;
-  const cal = Math.round((met * 3.5 * getLatestWeightKg() / 200) * mins);
-  document.getElementById('actCalories').value = cal;
+  document.getElementById('actCalories').value = Math.round((met * 3.5 * getLatestWeightKg() / 200) * mins);
 }
 
 function addActivity() {
   const idx = Number(document.getElementById('actSelect').value || 0);
   const name = document.getElementById('actCustomName').value.trim() || (ACTIVITY_DB[idx] || ACTIVITY_DB[0]).name;
-  const minutes = Number(document.getElementById('actMinutes').value || 0);
-  const cal = Number(document.getElementById('actCalories').value || 0);
+  const minutes = Number(document.getElementById('actMinutes').value || 0), cal = Number(document.getElementById('actCalories').value || 0);
   if (!cal && !minutes) { showToast('Süre veya kalori girin'); return; }
   getDayData(currentDate).activities.push({ id: Date.now(), name, minutes, cal });
   document.getElementById('actCustomName').value = '';
@@ -322,12 +313,9 @@ function addActivity() {
 }
 
 function saveStepsFromModal() {
-  const steps = Math.max(0, Number(document.getElementById('actStepsInput').value || 0));
-  const day = getDayData(currentDate);
+  const steps = Math.max(0, Number(document.getElementById('actStepsInput').value || 0)), day = getDayData(currentDate);
   day.steps = steps;
-  if (day.healthBurned === 0 && day.activities.length === 0 && steps > 0) {
-    day.healthBurned = Math.round(steps * 0.04);
-  }
+  if (day.healthBurned === 0 && day.activities.length === 0 && steps > 0) day.healthBurned = Math.round(steps * 0.04);
   saveState(); closeActivityModal(); render();
   showToast(`👟 ${steps.toLocaleString('tr-TR')} adım kaydedildi`);
 }
