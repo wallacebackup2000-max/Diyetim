@@ -23,11 +23,11 @@
       --muted: #475569;
       --danger: #ef4444;
       --blue: #0ea5e9;
-      --border: rgba(255, 255, 255, 0.55);
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.46));
+      --border: rgba(255, 255, 255, 0.58);
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.52));
       --glass-shadow:
-        0 8px 28px rgba(15, 23, 42, 0.08),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        0 8px 28px rgba(15, 23, 42, 0.10),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
         inset 0 -1px 1px rgba(255, 255, 255, 0.35);
     }
 
@@ -46,16 +46,15 @@
       overscroll-behavior-y: contain;
     }
 
-    /* Sabit Arka Plan + Varsayılan Su Efektli Zemin */
+    /* Doğrudan Gömülü Arka Plan Görseli (+ bg.jpg varsa öncelikli) */
     #bgLayer {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-color: #dcfce7;
+      background-color: #0d9488;
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(52, 211, 153, 0.55) 0%, transparent 48%),
-        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.50) 0%, transparent 50%),
-        radial-gradient(circle at 45% 88%, rgba(167, 243, 208, 0.70) 0%, #e0f2fe 100%);
+        url('./bg.jpg'),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='45%25' stop-color='%230d9488'/%3E%3Cstop offset='80%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='0.75' cy='0.2' r='0.5'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.75'/%3E%3Cstop offset='40%25' stop-color='%23a7f3d0' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ee7b7' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23047857' stop-opacity='0.75'/%3E%3C/linearGradient%3E%3ClinearGradient id='w2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.4'/%3E%3Cstop offset='100%25' stop-color='%230369a1' stop-opacity='0.7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g1)'/%3E%3Crect width='900' height='1600' fill='url(%23sun)'/%3E%3Ccircle cx='180' cy='340' r='130' fill='%23ffffff' fill-opacity='0.14'/%3E%3Ccircle cx='760' cy='620' r='160' fill='%23a7f3d0' fill-opacity='0.18'/%3E%3Ccircle cx='240' cy='860' r='95' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ccircle cx='650' cy='260' r='70' fill='%23ffffff' fill-opacity='0.24'/%3E%3Cpath d='M-40 280 C90 240 200 310 250 430 C130 450 20 390 -40 280 Z' fill='%2334d399' fill-opacity='0.35'/%3E%3Cpath d='M-20 420 C110 410 190 480 210 590 C100 580 10 520 -20 420 Z' fill='%23a7f3d0' fill-opacity='0.28'/%3E%3Cpath d='M940 520 C790 500 690 570 660 690 C780 700 880 640 940 520 Z' fill='%236ee7b7' fill-opacity='0.32'/%3E%3Cpath d='M0 1060 Q230 960 480 1060 T900 1020 L900 1600 L0 1600 Z' fill='url(%23w2)'/%3E%3Cpath d='M0 1200 Q260 1120 520 1220 T900 1170 L900 1600 L0 1600 Z' fill='url(%23w1)'/%3E%3Cpath d='M0 1370 Q280 1300 560 1390 T900 1340 L900 1600 L0 1600 Z' fill='%23064e3b' fill-opacity='0.45'/%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -65,22 +64,22 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: transparent;
+      background: rgba(15, 23, 42, 0.08);
       transition: background 0.25s ease;
     }
 
     body.has-bg #bgOverlay {
-      background: rgba(15, 23, 42, 0.16);
+      background: rgba(15, 23, 42, 0.18);
     }
 
     /* Üst Menü - Sıvı Cam */
     header {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.74), rgba(14, 165, 233, 0.64));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.68), rgba(14, 165, 233, 0.58));
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow:
-        0 6px 24px rgba(16, 185, 129, 0.18),
+        0 6px 24px rgba(15, 23, 42, 0.12),
         inset 0 -1px 1px rgba(255, 255, 255, 0.35);
       color: white;
       padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
@@ -96,7 +95,7 @@
       margin: 0;
       font-size: 20px;
       font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
     }
 
     .date-nav {
@@ -108,11 +107,11 @@
     }
 
     .date-nav button {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.26);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
       color: white;
       width: 32px;
       height: 32px;
@@ -168,7 +167,7 @@
     .progress-bg {
       height: 11px;
       background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
       border-radius: 999px;
       overflow: hidden;
@@ -211,7 +210,7 @@
 
     /* Su Cam Butonlar */
     .btn {
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 13px;
       padding: 10px 12px;
       font-size: 14px;
@@ -239,11 +238,11 @@
       flex: 1;
     }
     .btn-light {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.68);
       color: var(--text);
     }
     .btn-danger {
-      background: rgba(254, 226, 226, 0.85);
+      background: rgba(254, 226, 226, 0.88);
       color: var(--danger);
     }
 
@@ -280,10 +279,10 @@
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 12px;
       font-size: 16px;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
       color: var(--text);
     }
@@ -296,12 +295,12 @@
       right: 16px;
       max-width: 508px;
       margin: 0 auto;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.36));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.36));
       backdrop-filter: blur(26px) saturate(190%);
       -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.74);
       box-shadow:
-        0 12px 32px rgba(15, 23, 42, 0.14),
+        0 12px 32px rgba(15, 23, 42, 0.16),
         inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
         inset 0 -1px 2px rgba(255, 255, 255, 0.35);
       border-radius: 28px;
@@ -332,10 +331,10 @@
     /* Aktif Menü Su Damlası Kapsülü */
     .nav-btn.active {
       color: var(--primary-dark);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.45));
-      border-color: rgba(255, 255, 255, 0.85);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.48));
+      border-color: rgba(255, 255, 255, 0.88);
       box-shadow:
-        0 4px 12px rgba(16, 185, 129, 0.16),
+        0 4px 12px rgba(16, 185, 129, 0.18),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
     }
 
@@ -354,7 +353,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
       backdrop-filter: blur(28px) saturate(185%);
       -webkit-backdrop-filter: blur(28px) saturate(185%);
       border-top: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -385,8 +384,8 @@
     .search-results {
       max-height: 160px;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: 12px;
       margin-top: 6px;
       display: none;
@@ -485,7 +484,7 @@
       top: calc(16px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -606,11 +605,11 @@
       <div class="card">
         <div class="card-title">🖼️ Arka Plan Resmi</div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Telefonunuzun galerisinden dilediğiniz bir fotoğrafı arka plan yapabilirsiniz.
+          Varsayılan görsel yerine telefonunuzun galerisinden başka bir fotoğraf da seçebilirsiniz.
         </p>
         <div class="btn-row">
           <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
-          <button class="btn btn-danger" onclick="clearBg()">Kaldır</button>
+          <button class="btn btn-danger" onclick="clearBg()">Varsayılana Dön</button>
         </div>
       </div>
 
