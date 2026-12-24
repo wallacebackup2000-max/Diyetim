@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#10b981" />
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
   <title>Diyetim</title>
 
@@ -151,7 +151,7 @@
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .card-title {
@@ -162,6 +162,43 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Ayarlar Alt Menü Kartı */
+    .menu-link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .menu-link-card:active { transform: scale(0.98); }
+    .menu-link-left { display: flex; align-items: center; gap: 12px; }
+    .menu-link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(14, 165, 233, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .menu-link-left strong { display: block; font-size: 15px; }
+    .menu-link-left small { display: block; font-size: 12px; color: var(--muted); }
+    .menu-chevron { font-size: 22px; font-weight: 700; color: var(--muted); }
+
+    .sub-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
     }
 
     .cal-big {
@@ -328,6 +365,38 @@
       border: 2px solid white;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
       cursor: pointer;
+    }
+
+    .icon-studio-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    #iconPreviewCanvas {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+    }
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .color-dot.active {
+      outline: 2.5px solid var(--text);
+      transform: scale(1.1);
     }
 
     nav.bottom-nav {
@@ -566,6 +635,7 @@
   </header>
 
   <main>
+    <!-- BUGÜN -->
     <section id="tab-today" class="tab-page active">
       <div class="card">
         <div class="card-title">
@@ -622,6 +692,7 @@
       </div>
     </section>
 
+    <!-- GEÇMİŞ -->
     <section id="tab-history" class="tab-page">
       <div class="card">
         <div class="card-title">
@@ -637,71 +708,141 @@
       </div>
     </section>
 
+    <!-- AYARLAR -->
     <section id="tab-settings" class="tab-page">
-      <div class="card">
-        <div class="card-title">
-          <span>🫧 Liquid Glass Şeffaflık</span>
-          <span id="glassLabel" style="font-size:12px; color:var(--primary-dark);">Çok Şeffaf (%20)</span>
+      <!-- AYARLAR ANA MENÜSÜ -->
+      <div id="settingsMainView">
+        <div class="card menu-link-card" onclick="openSettingsSub('ui')">
+          <div class="menu-link-left">
+            <div class="menu-link-icon">🎨</div>
+            <div>
+              <strong>Arayüz Ayarları</strong>
+              <small>Liquid Glass şeffaflık, arka plan ve simge</small>
+            </div>
+          </div>
+          <span class="menu-chevron">›</span>
         </div>
-        <div class="slider-wrap">
-          <span>Çok Şeffaf</span>
-          <input type="range" id="glassRange" min="20" max="92" value="20" oninput="applyGlass(this.value)" />
-          <span>Az Şeffaf</span>
+
+        <div class="card">
+          <div class="card-title">📷 Fotoğraftan Kalori (Gemini AI)</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Anahtarınız yalnızca bu telefonda saklanır. Ücretsiz anahtarı <strong>aistudio.google.com/apikey</strong> adresinden alabilirsiniz.
+          </p>
+          <label>Gemini API Anahtarı</label>
+          <input type="password" id="apiKeyInput" placeholder="AIza..." />
+          <button class="btn btn-ai" style="width:100%; margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
         </div>
-        <div class="chips" id="glassPresets">
-          <button type="button" class="chip active" data-val="20" onclick="applyGlass(20)">Çok Şeffaf</button>
-          <button type="button" class="chip" data-val="45" onclick="applyGlass(45)">Orta</button>
-          <button type="button" class="chip" data-val="65" onclick="applyGlass(65)">Dengeli</button>
-          <button type="button" class="chip" data-val="88" onclick="applyGlass(88)">Az Şeffaf</button>
+
+        <div class="card">
+          <div class="card-title">Günlük Hedefler</div>
+          <label>Kalori Hedefi (kcal)</label>
+          <input type="number" id="setCal" />
+          <label>Su Hedefi (ml)</label>
+          <input type="number" id="setWater" />
+          <div class="grid-3">
+            <div><label>Protein (g)</label><input type="number" id="setP" /></div>
+            <div><label>Karb (g)</label><input type="number" id="setC" /></div>
+            <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Veri Yedekleme</div>
+          <p style="font-size:13px; color:var(--muted); margin-top:0;">
+            Verileriniz telefonunuzda saklanır. İkonu silmeden önce yedek alabilirsiniz.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-light" style="flex:1;" onclick="exportData()">Yedek İndir</button>
+            <label class="btn btn-light" style="flex:1; text-align:center; margin:0; cursor:pointer;">
+              Yedek Yükle
+              <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+            </label>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">🖼️ Arka Plan Resmi</div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Varsayılan görsel yerine telefonunuzun galerisinden başka bir fotoğraf da seçebilirsiniz.
-        </p>
-        <div class="btn-row">
-          <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
-          <button class="btn btn-danger" onclick="clearBg()">Varsayılana Dön</button>
+      <!-- ARAYÜZ AYARLARI ALT MENÜSÜ -->
+      <div id="settingsUiView" style="display:none;">
+        <div class="sub-header-bar">
+          <button type="button" class="btn btn-light sub-back-btn" onclick="openSettingsSub('main')">
+            <span>‹</span><span>Ayarlar'a Dön</span>
+          </button>
+          <strong style="font-size:15px;">🎨 Arayüz Ayarları</strong>
         </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">📷 Fotoğraftan Kalori (Gemini AI)</div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Anahtarınız yalnızca bu telefonda saklanır. Ücretsiz anahtarı <strong>aistudio.google.com/apikey</strong> adresinden alabilirsiniz.
-        </p>
-        <label>Gemini API Anahtarı</label>
-        <input type="password" id="apiKeyInput" placeholder="AIza..." />
-        <button class="btn btn-ai" style="width:100%; margin-top:10px;" onclick="saveApiKey()">Anahtarı Kaydet</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Günlük Hedefler</div>
-        <label>Kalori Hedefi (kcal)</label>
-        <input type="number" id="setCal" />
-        <label>Su Hedefi (ml)</label>
-        <input type="number" id="setWater" />
-        <div class="grid-3">
-          <div><label>Protein (g)</label><input type="number" id="setP" /></div>
-          <div><label>Karb (g)</label><input type="number" id="setC" /></div>
-          <div><label>Yağ (g)</label><input type="number" id="setF" /></div>
+        <!-- LIQUID GLASS ŞEFFAFLIK -->
+        <div class="card">
+          <div class="card-title">
+            <span>🫧 Liquid Glass Şeffaflık</span>
+            <span id="glassLabel" style="font-size:12px; color:var(--primary-dark);">Çok Şeffaf (%20)</span>
+          </div>
+          <div class="slider-wrap">
+            <span>Çok Şeffaf</span>
+            <input type="range" id="glassRange" min="20" max="92" value="20" oninput="applyGlass(this.value)" />
+            <span>Az Şeffaf</span>
+          </div>
+          <div class="chips" id="glassPresets">
+            <button type="button" class="chip active" data-val="20" onclick="applyGlass(20)">Çok Şeffaf</button>
+            <button type="button" class="chip" data-val="45" onclick="applyGlass(45)">Orta</button>
+            <button type="button" class="chip" data-val="65" onclick="applyGlass(65)">Dengeli</button>
+            <button type="button" class="chip" data-val="88" onclick="applyGlass(88)">Az Şeffaf</button>
+          </div>
         </div>
-        <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings()">Hedefleri Güncelle</button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">Veri Yedekleme</div>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">
-          Verileriniz telefonunuzda saklanır. İkonu silmeden önce yedek alabilirsiniz.
-        </p>
-        <div class="btn-row">
-          <button class="btn btn-light" style="flex:1;" onclick="exportData()">Yedek İndir</button>
-          <label class="btn btn-light" style="flex:1; text-align:center; margin:0; cursor:pointer;">
-            Yedek Yükle
-            <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
-          </label>
+        <!-- ARKA PLAN -->
+        <div class="card">
+          <div class="card-title">🖼️ Arka Plan Resmi</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Varsayılan görsel yerine telefonunuzun galerisinden başka bir fotoğraf da seçebilirsiniz.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex:1;" onclick="document.getElementById('bgFileInput').click()">Galeriden Seç</button>
+            <button class="btn btn-danger" onclick="clearBg()">Varsayılana Dön</button>
+          </div>
+        </div>
+
+        <!-- SİMGE OLUŞTURUCU -->
+        <div class="card">
+          <div class="card-title">🎨 Kısayol (Ana Ekran) Simgesi</div>
+          <div class="icon-studio-top">
+            <canvas id="iconPreviewCanvas" width="180" height="180"></canvas>
+            <div style="font-size:12px; color:var(--muted); line-height:1.4;">
+              Uygulamanın iPhone ana ekranındaki simgesini seçip tasarlayabilirsiniz.
+            </div>
+          </div>
+
+          <div class="chips" id="iconStyleChips">
+            <button type="button" class="chip active" data-style="emerald" onclick="selectIconStyle('emerald')">Zümrüt Su</button>
+            <button type="button" class="chip" data-style="dark" onclick="selectIconStyle('dark')">Koyu Titanyum</button>
+            <button type="button" class="chip" data-style="aqua" onclick="selectIconStyle('aqua')">Mavi Damla</button>
+            <button type="button" class="chip" data-style="coral" onclick="selectIconStyle('coral')">Mercan Elma</button>
+            <button type="button" class="chip" data-style="minimal" onclick="selectIconStyle('minimal')">Minimal</button>
+            <button type="button" class="chip" data-style="custom" onclick="selectIconStyle('custom')">Özel Emoji</button>
+          </div>
+
+          <div id="customEmojiBox" style="display:none; margin-top:10px;">
+            <label>Emoji Seç veya Yaz</label>
+            <div class="chips" style="margin-bottom:8px;">
+              <button type="button" class="chip" onclick="setCustomEmoji('🥗')">🥗</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🥑')">🥑</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🍎')">🍎</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('💧')">💧</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('🔥')">🔥</button>
+              <button type="button" class="chip" onclick="setCustomEmoji('💪')">💪</button>
+            </div>
+            <input type="text" id="customEmojiInput" maxlength="4" value="🥗" oninput="onCustomEmojiInput(this.value)" />
+            <label>Arka Plan Rengi</label>
+            <div class="color-dots" id="iconColorDots"></div>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="applyAndSaveIcon()">Simgeyi Uygula</button>
+            <button class="btn btn-light" onclick="downloadAppIcon()">PNG İndir</button>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin:8px 0 0; line-height:1.35;">
+            Yeni seçtiğiniz simgenin ana ekrana gelmesi için "Simgeyi Uygula" dedikten sonra Safari'den <strong>Ana Ekrana Ekle</strong> yapın.
+          </p>
         </div>
       </div>
     </section>
@@ -790,6 +931,255 @@
     const API_KEY_STORAGE = 'diyetim_gemini_key';
     const BG_STORAGE = 'diyetim_bg_img';
     const GLASS_STORAGE = 'diyetim_glass_lvl';
+    const ICON_STORAGE = 'diyetim_icon_cfg';
+
+    const ICON_PALETTES = [
+      ['#10b981', '#0284c7'],
+      ['#0f172a', '#1e293b'],
+      ['#38bdf8', '#2563eb'],
+      ['#fb7185', '#f97316'],
+      ['#a855f7', '#ec4899'],
+      ['#f59e0b', '#ea580c'],
+      ['#f8fafc', '#cbd5e1']
+    ];
+
+    let iconCfg = loadIconCfg();
+
+    function loadIconCfg() {
+      try {
+        const raw = localStorage.getItem(ICON_STORAGE);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { style: 'emerald', emoji: '🥗', paletteIdx: 0 };
+    }
+
+    function drawIconCanvas(cfg) {
+      const canvas = document.getElementById('iconPreviewCanvas');
+      if (!canvas) return null;
+      const ctx = canvas.getContext('2d');
+      const W = 180;
+      ctx.clearRect(0, 0, W, W);
+
+      const g = ctx.createLinearGradient(0, 0, W, W);
+      if (cfg.style === 'emerald') {
+        g.addColorStop(0, '#059669'); g.addColorStop(0.55, '#10b981'); g.addColorStop(1, '#0ea5e9');
+      } else if (cfg.style === 'dark') {
+        g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e293b');
+      } else if (cfg.style === 'aqua') {
+        g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#0369a1');
+      } else if (cfg.style === 'coral') {
+        g.addColorStop(0, '#fb7185'); g.addColorStop(1, '#f97316');
+      } else if (cfg.style === 'minimal') {
+        g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e2e8f0');
+      } else {
+        const pal = ICON_PALETTES[cfg.paletteIdx || 0] || ICON_PALETTES[0];
+        g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, W);
+
+      const shine = ctx.createRadialGradient(50, 38, 8, 70, 60, 130);
+      shine.addColorStop(0, 'rgba(255,255,255,0.34)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shine;
+      ctx.fillRect(0, 0, W, W);
+
+      ctx.save();
+      if (cfg.style === 'emerald') {
+        ctx.beginPath();
+        ctx.arc(90, 92, 54, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 11;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(90, 92, 54, -Math.PI / 2, Math.PI * 1.15);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 11;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(90, 58);
+        ctx.bezierCurveTo(112, 84, 114, 108, 90, 116);
+        ctx.bezierCurveTo(66, 108, 68, 84, 90, 58);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      } else if (cfg.style === 'dark') {
+        ctx.beginPath();
+        ctx.arc(90, 90, 56, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(16,185,129,0.22)';
+        ctx.lineWidth = 12;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(90, 90, 56, -Math.PI / 2, Math.PI * 1.1);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = '#10b981';
+        ctx.shadowBlur = 16;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 54px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('D', 90, 93);
+      } else if (cfg.style === 'aqua') {
+        ctx.beginPath();
+        ctx.moveTo(0, 126);
+        ctx.quadraticCurveTo(45, 110, 90, 126);
+        ctx.quadraticCurveTo(135, 142, 180, 126);
+        ctx.lineTo(180, 180);
+        ctx.lineTo(0, 180);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(90, 38);
+        ctx.bezierCurveTo(126, 82, 130, 124, 90, 136);
+        ctx.bezierCurveTo(50, 124, 54, 82, 90, 38);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(79, 98, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+      } else if (cfg.style === 'coral') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(76, 98, 32, 0, Math.PI * 2);
+        ctx.arc(104, 98, 32, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(52, 112);
+        ctx.quadraticCurveTo(90, 152, 128, 112);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(102, 52, 14, 7, -0.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#d1fae5';
+        ctx.fill();
+      } else if (cfg.style === 'minimal') {
+        ctx.beginPath();
+        ctx.arc(90, 90, 52, 0, Math.PI * 2);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 12;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(90, 90, 52, -Math.PI / 2, Math.PI * 0.95);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('D', 90, 93);
+      } else {
+        ctx.font = '86px -apple-system, BlinkMacSystemFont, "Apple Color Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(cfg.emoji || '🥗', 90, 95);
+      }
+      ctx.restore();
+      return canvas.toDataURL('image/png');
+    }
+
+    function updateAppleTouchIconTag(dataUrl) {
+      if (!dataUrl) return;
+      const head = document.head;
+      const old = document.getElementById('appleTouchIcon');
+      if (old) head.removeChild(old);
+      const link = document.createElement('link');
+      link.id = 'appleTouchIcon';
+      link.rel = 'apple-touch-icon';
+      link.sizes = '180x180';
+      link.href = dataUrl;
+      head.appendChild(link);
+    }
+
+    function renderIconStudio() {
+      document.querySelectorAll('#iconStyleChips .chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.style === iconCfg.style);
+      });
+      document.getElementById('customEmojiBox').style.display =
+        iconCfg.style === 'custom' ? 'block' : 'none';
+      document.getElementById('customEmojiInput').value = iconCfg.emoji || '🥗';
+
+      const dots = document.getElementById('iconColorDots');
+      dots.innerHTML = ICON_PALETTES.map((p, i) => `
+        <button type="button" class="color-dot ${i === (iconCfg.paletteIdx || 0) ? 'active' : ''}"
+          style="background: linear-gradient(135deg, ${p[0]}, ${p[1]});"
+          onclick="setIconPalette(${i})"></button>
+      `).join('');
+
+      drawIconCanvas(iconCfg);
+    }
+
+    function selectIconStyle(style) {
+      iconCfg.style = style;
+      renderIconStudio();
+    }
+
+    function setCustomEmoji(em) {
+      iconCfg.emoji = em;
+      document.getElementById('customEmojiInput').value = em;
+      drawIconCanvas(iconCfg);
+    }
+
+    function onCustomEmojiInput(val) {
+      iconCfg.emoji = val.trim() || '🥗';
+      drawIconCanvas(iconCfg);
+    }
+
+    function setIconPalette(idx) {
+      iconCfg.paletteIdx = idx;
+      renderIconStudio();
+    }
+
+    function applyAndSaveIcon() {
+      localStorage.setItem(ICON_STORAGE, JSON.stringify(iconCfg));
+      const dataUrl = drawIconCanvas(iconCfg);
+      updateAppleTouchIconTag(dataUrl);
+      showToast('🎨 Simge güncellendi! Safari’den Ana Ekrana ekleyebilirsiniz');
+    }
+
+    function downloadAppIcon() {
+      const dataUrl = drawIconCanvas(iconCfg);
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'apple-touch-icon.png';
+      a.click();
+      showToast('⬇️ apple-touch-icon.png indirildi');
+    }
+
+    function initIcon() {
+      renderIconStudio();
+      const dataUrl = drawIconCanvas(iconCfg);
+      updateAppleTouchIconTag(dataUrl);
+    }
+
+    function openSettingsSub(view) {
+      const mainV = document.getElementById('settingsMainView');
+      const uiV = document.getElementById('settingsUiView');
+      if (view === 'ui') {
+        mainV.style.display = 'none';
+        uiV.style.display = 'block';
+        renderIconStudio();
+      } else {
+        uiV.style.display = 'none';
+        mainV.style.display = 'block';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     const FOOD_DB = [
       { name: "Haşlanmış Yumurta (1 adet)", cal: 78, p: 6, c: 1, f: 5 },
@@ -1457,6 +1847,7 @@ Eğer fotoğrafta yiyecek yoksa name için "Yiyecek tespit edilemedi", sayılar 
       document.getElementById(`tab-${name}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      if (name === 'settings') openSettingsSub('main');
     }
 
     function handleUrlActions() {
@@ -1479,6 +1870,7 @@ Eğer fotoğrafta yiyecek yoksa name için "Yiyecek tespit edilemedi", sayılar 
     }
 
     initGlass();
+    initIcon();
     applyBg();
     render();
     handleUrlActions();
